@@ -5,9 +5,9 @@
  * of another, enabling effects like displacement and warping.
  */
 
-import { defineTransform, type TransformDefinition } from '../TransformDefinition';
-import { TT_COMBINE_COORD } from '../../core/constants';
-import type { SynthParameterValue } from '../../core/types';
+import { defineTransform, type TransformDefinition } from '../TransformDefinition.js';
+import { TT_COMBINE_COORD } from '../../core/constants.js';
+import type { SynthParameterValue } from '../../core/types.js';
 
 function createModulateScrollTransform(axis: 'x' | 'y'): TransformDefinition {
 	const name = axis === 'x' ? 'modulateScrollX' : 'modulateScrollY';
@@ -178,7 +178,7 @@ export const COMBINE_COORD_TRANSFORMS: TransformDefinition[] = [
 
 // ── Type Declarations ──────────────────────────────────────────────────────────
 
-declare module '../../core/SynthSource' {
+declare module '../../core/SynthSource.js' {
 	interface SynthSource {
 		/**
 		 * Modulate coordinates using another source.
@@ -189,8 +189,6 @@ declare module '../../core/SynthSource' {
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/modulate/sketch.js}
-		 *
-		 * @see {@link https://code.textmode.art/api/textmode.synth.js/classes/SynthSource/methods/modulate | SynthSource.modulate API reference}
 		 */
 		modulate(source: SynthSource | SynthParameterValue, amount?: SynthParameterValue): this;
 
@@ -204,8 +202,6 @@ declare module '../../core/SynthSource' {
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/modulateScale/sketch.js}
-		 *
-		 * @see {@link https://code.textmode.art/api/textmode.synth.js/classes/SynthSource/methods/modulateScale | SynthSource.modulateScale API reference}
 		 */
 		modulateScale(
 			source: SynthSource | SynthParameterValue,
@@ -223,8 +219,6 @@ declare module '../../core/SynthSource' {
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/modulateRotate/sketch.js}
-		 *
-		 * @see {@link https://code.textmode.art/api/textmode.synth.js/classes/SynthSource/methods/modulateRotate | SynthSource.modulateRotate API reference}
 		 */
 		modulateRotate(
 			source: SynthSource | SynthParameterValue,
@@ -242,8 +236,6 @@ declare module '../../core/SynthSource' {
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/modulatePixelate/sketch.js}
-		 *
-		 * @see {@link https://code.textmode.art/api/textmode.synth.js/classes/SynthSource/methods/modulatePixelate | SynthSource.modulatePixelate API reference}
 		 */
 		modulatePixelate(
 			source: SynthSource | SynthParameterValue,
@@ -260,8 +252,6 @@ declare module '../../core/SynthSource' {
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/modulateKaleid/sketch.js}
-		 *
-		 * @see {@link https://code.textmode.art/api/textmode.synth.js/classes/SynthSource/methods/modulateKaleid | SynthSource.modulateKaleid API reference}
 		 */
 		modulateKaleid(source: SynthSource | SynthParameterValue, nSides?: SynthParameterValue): this;
 
@@ -275,8 +265,6 @@ declare module '../../core/SynthSource' {
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/modulateScrollX/sketch.js}
-		 *
-		 * @see {@link https://code.textmode.art/api/textmode.synth.js/classes/SynthSource/methods/modulateScrollX | SynthSource.modulateScrollX API reference}
 		 */
 		modulateScrollX(
 			source: SynthSource | SynthParameterValue,
@@ -294,8 +282,6 @@ declare module '../../core/SynthSource' {
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/modulateScrollY/sketch.js}
-		 *
-		 * @see {@link https://code.textmode.art/api/textmode.synth.js/classes/SynthSource/methods/modulateScrollY | SynthSource.modulateScrollY API reference}
 		 */
 		modulateScrollY(
 			source: SynthSource | SynthParameterValue,
@@ -315,8 +301,6 @@ declare module '../../core/SynthSource' {
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/modulateRepeat/sketch.js}
-		 *
-		 * @see {@link https://code.textmode.art/api/textmode.synth.js/classes/SynthSource/methods/modulateRepeat | SynthSource.modulateRepeat API reference}
 		 */
 		modulateRepeat(
 			source: SynthSource | SynthParameterValue,
@@ -336,8 +320,6 @@ declare module '../../core/SynthSource' {
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/modulateRepeatX/sketch.js}
-		 *
-		 * @see {@link https://code.textmode.art/api/textmode.synth.js/classes/SynthSource/methods/modulateRepeatX | SynthSource.modulateRepeatX API reference}
 		 */
 		modulateRepeatX(
 			source: SynthSource | SynthParameterValue,
@@ -355,8 +337,6 @@ declare module '../../core/SynthSource' {
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/modulateRepeatY/sketch.js}
-		 *
-		 * @see {@link https://code.textmode.art/api/textmode.synth.js/classes/SynthSource/methods/modulateRepeatY | SynthSource.modulateRepeatY API reference}
 		 */
 		modulateRepeatY(
 			source: SynthSource | SynthParameterValue,
@@ -373,8 +353,6 @@ declare module '../../core/SynthSource' {
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/modulateHue/sketch.js}
-		 *
-		 * @see {@link https://code.textmode.art/api/textmode.synth.js/classes/SynthSource/methods/modulateHue | SynthSource.modulateHue API reference}
 		 */
 		modulateHue(source: SynthSource | SynthParameterValue, amount?: SynthParameterValue): this;
 	}

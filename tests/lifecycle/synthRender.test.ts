@@ -1,11 +1,11 @@
 import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest';
-import { synthRender } from '../../src/lifecycle/synthRender';
-import { synthDispose } from '../../src/lifecycle/synthDispose';
+import { synthRender } from '../../src/lifecycle/synthRender.js';
+import { synthDispose } from '../../src/lifecycle/synthDispose.js';
 import type { TextmodeLayer } from 'textmode.js';
 import type { Textmodifier, TextmodeFramebuffer } from 'textmode.js';
-import type { LayerSynthState } from '../../src/core/types';
-import { SynthSource } from '../../src/core/SynthSource';
-import { setLayerSynthState } from '../../src/lifecycle/layerState';
+import type { LayerSynthState } from '../../src/core/types.js';
+import { SynthSource } from '../../src/core/SynthSource.js';
+import { setLayerSynthState } from '../../src/lifecycle/layerState.js';
 
 const createMockFramebuffer = (): TextmodeFramebuffer =>
 	({

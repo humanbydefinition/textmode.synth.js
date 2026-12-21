@@ -3,7 +3,7 @@
  */
 
 // External layer reference collection
-export { collectExternalLayerRefs } from './collectExternalLayerRefs';
+export { collectExternalLayerRefs } from './collectExternalLayerRefs.js';
 
 // TextmodeSource reference collection
-export { collectTextmodeSourceRefs } from './collectTextmodeSourceRefs';
+export { collectTextmodeSourceRefs } from './collectTextmodeSourceRefs.js';

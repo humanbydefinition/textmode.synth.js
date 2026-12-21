@@ -1,5 +1,5 @@
 import { TextmodeSource } from 'textmode.js';
-import type { SynthSource } from '../core/SynthSource';
+import type { SynthSource } from '../core/SynthSource.js';
 
 /**
  * Collect all TextmodeSource references from a SynthSource and its nested chains.

@@ -1,5 +1,5 @@
-import type { CompilationTarget, ChannelUsage } from './types';
-import type { TextureChannel } from '../core/types';
+import type { CompilationTarget, ChannelUsage } from './types.js';
+import type { TextureChannel } from '../core/types.js';
 
 /**
  * Get the texture channel associated with a compilation target.

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { SynthPlugin } from '../../src/plugin/SynthPlugin';
+import { SynthPlugin } from '../../src/plugin/SynthPlugin.js';
 import type { TextmodePluginContext } from 'textmode.js';
 
 describe('t.synth comfort method', () => {

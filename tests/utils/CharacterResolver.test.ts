@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { CharacterResolver } from '../../src/utils/CharacterResolver';
+import { CharacterResolver } from '../../src/utils/CharacterResolver.js';
 import type { TextmodeFont, TextmodeGlyph } from 'textmode.js';
 
 describe('CharacterResolver', () => {

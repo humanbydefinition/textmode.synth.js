@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
-import { initArrayUtils, getArrayValue, isModulatedArray, EASING_FUNCTIONS } from '../../src/utils/ArrayUtils';
-import type { ModulatedArray } from '../../src/utils/ArrayUtils';
-import type { SynthContext } from '../../src/core/types';
+import { initArrayUtils, getArrayValue, isModulatedArray, EASING_FUNCTIONS } from '../../src/utils/ArrayUtils.js';
+import type { ModulatedArray } from '../../src/utils/ArrayUtils.js';
+import type { SynthContext } from '../../src/core/types.js';
 
 describe('ArrayUtils', () => {
 	beforeAll(() => {

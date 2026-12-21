@@ -8,12 +8,12 @@
 import type { TextmodeLayer } from 'textmode.js';
 import type { TextmodeFont, TextmodeShader } from 'textmode.js';
 import type { TextmodeFramebuffer, Textmodifier } from 'textmode.js';
-import { compileSynthSource } from '../compiler/SynthCompiler';
-import { CHANNEL_SUFFIXES, CHANNEL_SAMPLERS } from '../core/constants';
-import { collectExternalLayerRefs, collectTextmodeSourceRefs } from '../utils';
-import { getInstanceBpm, getInstanceSeed } from '../extensions/textmodifier';
-import type { SynthContext, LayerSynthState } from '../core/types';
-import { getLayerSynthState } from './layerState';
+import { compileSynthSource } from '../compiler/SynthCompiler.js';
+import { CHANNEL_SUFFIXES, CHANNEL_SAMPLERS } from '../core/constants.js';
+import { collectExternalLayerRefs, collectTextmodeSourceRefs } from '../utils/index.js';
+import { getInstanceBpm, getInstanceSeed } from '../extensions/textmodifier.js';
+import type { SynthContext, LayerSynthState } from '../core/types.js';
+import { getLayerSynthState } from './layerState.js';
 
 /**
  * Render synth source to layer framebuffers.

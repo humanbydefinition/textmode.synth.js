@@ -4,12 +4,12 @@ import type {
 	ExternalLayerReference,
 	TextmodeSourceReference,
 	UpdatableTextmodeSource,
-} from './types';
-import { SynthChain, type TransformRecord } from './SynthChain';
-import { getRuntime } from '../runtime/runtimeAccessor';
-import type { SynthRuntime } from '../runtime/SynthRuntime';
-import type { RegisteredTransform } from '../transforms/TransformDefinition';
-import { generateSourceId, isTextmodeSourceLike } from '../utils/TextmodeSourceGuard';
+} from './types.js';
+import { SynthChain, type TransformRecord } from './SynthChain.js';
+import { getRuntime } from '../runtime/runtimeAccessor.js';
+import type { SynthRuntime } from '../runtime/SynthRuntime.js';
+import type { RegisteredTransform } from '../transforms/TransformDefinition.js';
+import { generateSourceId, isTextmodeSourceLike } from '../utils/TextmodeSourceGuard.js';
 
 /**
  * Options for creating a new SynthSource.
@@ -83,8 +83,6 @@ export interface SynthSourceCreateOptions {
  *   t.resizeCanvas(window.innerWidth, window.innerHeight);
  * });
  * ```
- *
- * @see {@link https://code.textmode.art/api/textmode.synth.js/classes/SynthSource | SynthSource API reference}
  */
 export class SynthSource {
 	/** The immutable chain of transforms */
@@ -228,8 +226,6 @@ export class SynthSource {
 	 * ```js
 	 * source.transform('duotone', [0.02, 0.04, 0.12], [1, 0.4, 0.1]);
 	 * ```
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.synth.js/classes/SynthSource#transform | SynthSource.transform API reference}
 	 */
 	public transform(name: string, ...args: SynthParameterValue[]): this {
 		return this.addTransform(name, args);
@@ -322,8 +318,6 @@ export class SynthSource {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/charMap/sketch.js}
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.synth.js/classes/SynthSource/methods/charMap | SynthSource.charMap API reference}
 	 */
 	public charMap(chars: string): this {
 		if (chars.length === 0) {
@@ -375,8 +369,6 @@ export class SynthSource {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/charColor/sketch.js}
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.synth.js/classes/SynthSource/methods/charColor | SynthSource.charColor API reference}
 	 */
 	charColor(source: SynthSource): this;
 	/**
@@ -390,8 +382,6 @@ export class SynthSource {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/charColor2/sketch.js}
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.synth.js/classes/SynthSource/methods/charColor | SynthSource.charColor API reference}
 	 */
 	charColor(r: SynthParameterValue, g?: SynthParameterValue, b?: SynthParameterValue, a?: SynthParameterValue): this;
 	/**
@@ -401,8 +391,6 @@ export class SynthSource {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/charColor3/sketch.js}
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.synth.js/classes/SynthSource/methods/charColor | SynthSource.charColor API reference}
 	 */
 	charColor(gray: SynthParameterValue): this;
 	public charColor(
@@ -427,8 +415,6 @@ export class SynthSource {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/char/sketch.js}
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.synth.js/classes/SynthSource/methods/char | SynthSource.char API reference}
 	 */
 	public char(source: SynthSource): this {
 		this._assertSameRuntime(source);
@@ -446,8 +432,6 @@ export class SynthSource {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/cellColor/sketch.js}
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.synth.js/classes/SynthSource/methods/cellColor | SynthSource.cellColor API reference}
 	 */
 	cellColor(source: SynthSource): this;
 	/**
@@ -461,8 +445,6 @@ export class SynthSource {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/cellColor2/sketch.js}
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.synth.js/classes/SynthSource/methods/cellColor | SynthSource.cellColor API reference}
 	 */
 	cellColor(r: SynthParameterValue, g?: SynthParameterValue, b?: SynthParameterValue, a?: SynthParameterValue): this;
 	/**
@@ -472,8 +454,6 @@ export class SynthSource {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/cellColor3/sketch.js}
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.synth.js/classes/SynthSource/methods/cellColor | SynthSource.cellColor API reference}
 	 */
 	cellColor(gray: SynthParameterValue): this;
 	public cellColor(
@@ -501,8 +481,6 @@ export class SynthSource {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/paint/sketch.js}
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.synth.js/classes/SynthSource/methods/paint | SynthSource.paint API reference}
 	 */
 	paint(source: SynthSource): this;
 	/**
@@ -516,8 +494,6 @@ export class SynthSource {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/paint2/sketch.js}
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.synth.js/classes/SynthSource/methods/paint | SynthSource.paint API reference}
 	 */
 	paint(r: SynthParameterValue, g?: SynthParameterValue, b?: SynthParameterValue, a?: SynthParameterValue): this;
 	/**
@@ -527,8 +503,6 @@ export class SynthSource {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/paint3/sketch.js}
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.synth.js/classes/SynthSource/methods/paint | SynthSource.paint API reference}
 	 */
 	paint(gray: SynthParameterValue): this;
 	public paint(
@@ -554,8 +528,6 @@ export class SynthSource {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/clone/sketch.js}
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.synth.js/classes/SynthSource/methods/clone | SynthSource.clone API reference}
 	 */
 	public clone(): SynthSource {
 		// Clone nested sources

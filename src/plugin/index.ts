@@ -6,4 +6,4 @@
  * @module
  */
 
-export { SynthPlugin } from './SynthPlugin';
+export { SynthPlugin } from './SynthPlugin.js';

@@ -10,15 +10,15 @@
  * belongs to WebGL compilation.
  */
 
-import { TRANSFORM_TYPE_INFO } from '../core/types';
-import type { GLSLType, SynthTransformType } from '../core/types';
+import { TRANSFORM_TYPE_INFO } from '../core/types.js';
+import type { GLSLType, SynthTransformType } from '../core/types.js';
 import type {
 	NormalizedTransformDefinition,
 	NormalizedTransformInput,
 	TransformDefinition,
 	TransformInput,
-} from '../transforms/TransformDefinition';
-import { GLSL_RESERVED_IDENTIFIERS } from '../transforms/TransformDefinition';
+} from '../transforms/TransformDefinition.js';
+import { GLSL_RESERVED_IDENTIFIERS } from '../transforms/TransformDefinition.js';
 
 /**
  * Configurable limits that prevent accidental editor lockups from

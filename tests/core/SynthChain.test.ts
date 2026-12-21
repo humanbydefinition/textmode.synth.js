@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { SynthChain } from '../../src/core/SynthChain';
-import type { TransformRecord } from '../../src/core/SynthChain';
+import { SynthChain } from '../../src/core/SynthChain.js';
+import type { TransformRecord } from '../../src/core/SynthChain.js';
 
 describe('SynthChain', () => {
 	const mockRecord1: TransformRecord = { name: 'test1', userArgs: [1] };

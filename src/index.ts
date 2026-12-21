@@ -71,18 +71,18 @@
  */
 
 // Initialize the synth system (runs on import)
-import './bootstrap';
+import './bootstrap.js';
 
 // Extend textmode.js interfaces (imported for side effects)
-import './augmentations';
+import './augmentations/index.js';
 
-import { SynthPlugin } from './plugin';
+import { SynthPlugin } from './plugin/index.js';
 export { SynthPlugin };
 
-import { SynthSource } from './core/SynthSource';
+import { SynthSource } from './core/SynthSource.js';
 export { SynthSource };
 
-export type { SynthParameterValue, SynthContext } from './core/types';
+export type { SynthParameterValue, SynthContext } from './core/types.js';
 
 import {
 	cellColor,
@@ -98,25 +98,25 @@ import {
 	solid,
 	src,
 	voronoi,
-} from './api';
+} from './api/index.js';
 export { cellColor, char, charColor, gradient, moire, noise, osc, paint, plasma, shape, solid, src, voronoi };
 
-import { EASING_FUNCTIONS } from './utils/ArrayUtils';
+import { EASING_FUNCTIONS } from './utils/ArrayUtils.js';
 export { EASING_FUNCTIONS };
-export type { ModulatedArray, EasingFunction } from './utils/ArrayUtils';
+export type { ModulatedArray, EasingFunction } from './utils/ArrayUtils.js';
 
 // Error handling for live coding environments
-import { setGlobalErrorCallback } from './utils/SafeEvaluator';
+import { setGlobalErrorCallback } from './utils/SafeEvaluator.js';
 export { setGlobalErrorCallback };
-export type { DynamicErrorCallback } from './utils/SafeEvaluator';
+export type { DynamicErrorCallback } from './utils/SafeEvaluator.js';
 
 // Transform extensibility
-import { setFunction } from './extensions/public';
+import { setFunction } from './extensions/public.js';
 export { setFunction };
 
-export type { SynthTransformType, TransformInput } from './core/types';
-export type { TransformDefinition } from './transforms/TransformDefinition';
-export type { ExtensionOptions, ExtensionRegistration, SourceFunction } from './runtime/types';
+export type { SynthTransformType, TransformInput } from './core/types.js';
+export type { TransformDefinition } from './transforms/TransformDefinition.js';
+export type { ExtensionOptions, ExtensionRegistration, SourceFunction } from './runtime/types.js';
 
 import type { TextmodePlugin } from 'textmode.js';
 

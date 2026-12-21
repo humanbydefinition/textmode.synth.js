@@ -1,5 +1,5 @@
 import type { TextmodeLayer } from 'textmode.js';
-import type { SynthSource } from '../core/SynthSource';
+import type { SynthSource } from '../core/SynthSource.js';
 
 /**
  * Collect all external layer references from a SynthSource and its nested chains.

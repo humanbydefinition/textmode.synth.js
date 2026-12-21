@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import '../../src/bootstrap';
-import { compileSynthSource } from '../../src/compiler/SynthCompiler';
-import { plasma } from '../../src/api';
+import '../../src/bootstrap.js';
+import { compileSynthSource } from '../../src/compiler/SynthCompiler.js';
+import { plasma } from '../../src/api/index.js';
 
 describe('SynthCompiler', () => {
 	it('prefixes transform GLSL functions that collide with built-ins', () => {

@@ -5,9 +5,9 @@
  * synthesis transforms in a declarative way.
  */
 
-import type { GLSLType, SynthTransformType, TransformInput } from '../core/types';
+import type { GLSLType, SynthTransformType, TransformInput } from '../core/types.js';
 export type { TransformInput };
-import { TRANSFORM_TYPE_INFO } from '../core/types';
+import { TRANSFORM_TYPE_INFO } from '../core/types.js';
 
 export const GLSL_RESERVED_IDENTIFIERS = new Set([
 	'abs',
@@ -58,38 +58,26 @@ export const GLSL_RESERVED_IDENTIFIERS = new Set([
  * Definition of a synthesis transform function.
  *
  * @category Extensibility
- *
- * @see {@link https://code.textmode.art/api/textmode.synth.js/interfaces/TransformDefinition | TransformDefinition API reference}
  */
 export interface TransformDefinition {
 	/**
 	 * Function name (used in JS API and GLSL)
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.synth.js/interfaces/TransformDefinition#name | TransformDefinition.name API reference}
 	 */
 	name: string;
 	/**
 	 * Transform type determining composition behavior
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.synth.js/interfaces/TransformDefinition#type | TransformDefinition.type API reference}
 	 */
 	type: SynthTransformType;
 	/**
 	 * Input parameters
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.synth.js/interfaces/TransformDefinition#inputs | TransformDefinition.inputs API reference}
 	 */
 	inputs: TransformInput[];
 	/**
 	 * GLSL function body (without function signature)
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.synth.js/interfaces/TransformDefinition#glsl | TransformDefinition.glsl API reference}
 	 */
 	glsl: string;
 	/**
 	 * Optional description for documentation
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.synth.js/interfaces/TransformDefinition#description | TransformDefinition.description API reference}
 	 */
 	description?: string;
 }

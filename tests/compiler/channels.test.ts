@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { getTextureChannel, updateChannelUsage } from '../../src/compiler/channels';
-import type { ChannelUsage } from '../../src/compiler/types';
+import { getTextureChannel, updateChannelUsage } from '../../src/compiler/channels.js';
+import type { ChannelUsage } from '../../src/compiler/types.js';
 
 describe('Compiler Channels', () => {
 	describe('getTextureChannel', () => {

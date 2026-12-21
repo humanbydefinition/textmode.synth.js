@@ -1,11 +1,11 @@
 import { describe, it, expect, afterEach } from 'vitest';
-import '../../src/bootstrap';
-import { osc, noise } from '../../src/api';
-import { setFunction } from '../../src/extensions/public';
-import { compileSynthSource } from '../../src/compiler/SynthCompiler';
-import { collectTextmodeSourceRefs } from '../../src/utils/collectTextmodeSourceRefs';
-import type { TransformDefinition } from '../../src/transforms/TransformDefinition';
-import type { SynthSource } from '../../src/core/SynthSource';
+import '../../src/bootstrap.js';
+import { osc, noise } from '../../src/api/index.js';
+import { setFunction } from '../../src/extensions/public.js';
+import { compileSynthSource } from '../../src/compiler/SynthCompiler.js';
+import { collectTextmodeSourceRefs } from '../../src/utils/collectTextmodeSourceRefs.js';
+import type { TransformDefinition } from '../../src/transforms/TransformDefinition.js';
+import type { SynthSource } from '../../src/core/SynthSource.js';
 import type { TextmodeSource } from 'textmode.js';
 
 const VECTOR_TINT: TransformDefinition = {

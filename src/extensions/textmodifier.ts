@@ -8,7 +8,7 @@
 
 import type { TextmodePluginContext } from 'textmode.js';
 import type { Textmodifier } from 'textmode.js';
-import type { SynthSource } from '../core/SynthSource';
+import type { SynthSource } from '../core/SynthSource.js';
 
 /**
  * Per-textmodifier synth plugin state.

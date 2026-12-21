@@ -7,7 +7,7 @@
  * @module
  */
 
-import type { SynthSource } from '../core/SynthSource';
+import type { SynthSource } from '../core/SynthSource.js';
 import type {} from 'textmode.js/addon';
 
 declare module 'textmode.js' {

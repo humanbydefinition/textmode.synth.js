@@ -1,9 +1,9 @@
 import { describe, it, expect, afterEach } from 'vitest';
-import '../../src/bootstrap';
-import { setFunction } from '../../src/extensions/public';
-import { gradient, moire, noise, osc, shape } from '../../src/api';
-import { compileSynthSource } from '../../src/compiler/SynthCompiler';
-import type { SynthSource } from '../../src/core/SynthSource';
+import '../../src/bootstrap.js';
+import { setFunction } from '../../src/extensions/public.js';
+import { gradient, moire, noise, osc, shape } from '../../src/api/index.js';
+import { compileSynthSource } from '../../src/compiler/SynthCompiler.js';
+import type { SynthSource } from '../../src/core/SynthSource.js';
 
 function chainMethods(source: SynthSource): SynthSource & Record<string, (...args: unknown[]) => SynthSource> {
 	return source as SynthSource & Record<string, (...args: unknown[]) => SynthSource>;

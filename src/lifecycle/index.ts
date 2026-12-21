@@ -6,6 +6,6 @@
  * @module
  */
 
-export { synthRender } from './synthRender';
-export { synthDispose } from './synthDispose';
-export { ShaderManager } from './ShaderManager';
+export { synthRender } from './synthRender.js';
+export { synthDispose } from './synthDispose.js';
+export { ShaderManager } from './ShaderManager.js';

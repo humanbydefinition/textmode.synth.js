@@ -8,13 +8,13 @@
  * recorded property descriptors.
  */
 
-import type { SynthParameterValue } from '../core/types';
-import type { RegisteredTransform, NormalizedTransformInput } from '../transforms/TransformDefinition';
-import { COMBINE_TYPES, TT_SRC } from '../core/constants';
-import { SynthSource } from '../core/SynthSource';
-import type { SynthRuntime } from './SynthRuntime';
-import type { SourceFunction } from './types';
-import { GlobalExposureAdapter } from './GlobalExposureAdapter';
+import type { SynthParameterValue } from '../core/types.js';
+import type { RegisteredTransform, NormalizedTransformInput } from '../transforms/TransformDefinition.js';
+import { COMBINE_TYPES, TT_SRC } from '../core/constants.js';
+import { SynthSource } from '../core/SynthSource.js';
+import type { SynthRuntime } from './SynthRuntime.js';
+import type { SourceFunction } from './types.js';
+import { GlobalExposureAdapter } from './GlobalExposureAdapter.js';
 
 /**
  * Options for installing a binding.

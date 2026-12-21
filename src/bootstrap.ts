@@ -9,8 +9,8 @@
  * transform compiler".
  */
 
-import { createDefaultRuntime } from './runtime/createDefaultRuntime';
-import { initArrayUtils } from './utils/ArrayUtils';
+import { createDefaultRuntime } from './runtime/createDefaultRuntime.js';
+import { initArrayUtils } from './utils/ArrayUtils.js';
 
 // Extend Array.prototype with array utils
 initArrayUtils();

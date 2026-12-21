@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import '../../src/bootstrap';
-import { osc, noise, solid, cellColor, charColor, paint } from '../../src/api';
-import { SynthSource } from '../../src/core/SynthSource';
+import '../../src/bootstrap.js';
+import { osc, noise, solid, cellColor, charColor, paint } from '../../src/api/index.js';
+import { SynthSource } from '../../src/core/SynthSource.js';
 
 describe('API Overloads', () => {
 	describe('combine transforms', () => {

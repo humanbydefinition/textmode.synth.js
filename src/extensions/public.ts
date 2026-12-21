@@ -9,9 +9,9 @@
  * @module
  */
 
-import type { TransformDefinition } from '../transforms/TransformDefinition';
-import type { ExtensionOptions, ExtensionRegistration } from '../runtime/types';
-import { getRuntime } from '../runtime/runtimeAccessor';
+import type { TransformDefinition } from '../transforms/TransformDefinition.js';
+import type { ExtensionOptions, ExtensionRegistration } from '../runtime/types.js';
+import { getRuntime } from '../runtime/runtimeAccessor.js';
 
 /**
  * Register one or more transform definitions using Hydra's `setFunction()`
@@ -34,8 +34,6 @@ import { getRuntime } from '../runtime/runtimeAccessor';
  *
  * @example
  * {@includeCode ../../examples/CustomTransforms/setFunctionCoord/sketch.js}
- *
- * @see {@link https://code.textmode.art/api/textmode.synth.js/functions/setFunction | setFunction API reference}
  */
 export function setFunction(
 	definitions: TransformDefinition | readonly TransformDefinition[],

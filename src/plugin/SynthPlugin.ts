@@ -1,5 +1,5 @@
 import type { TextmodePlugin, TextmodePluginContext, TextmodeLayer, Textmodifier } from 'textmode.js';
-import packageMetadata from '../../package.json';
+import packageMetadata from '../../package.json' with { type: 'json' };
 
 import {
 	extendLayerSynth,
@@ -8,9 +8,9 @@ import {
 	extendTextmodifierBpm,
 	extendTextmodifierSeed,
 	extendTextmodifierSynth,
-} from '../extensions';
-import { ShaderManager, synthDispose, synthRender } from '../lifecycle';
-import { clearSynthState } from '../extensions/textmodifier';
+} from '../extensions/index.js';
+import { ShaderManager, synthDispose, synthRender } from '../lifecycle/index.js';
+import { clearSynthState } from '../extensions/textmodifier.js';
 
 /**
  * textmode.synth.js plugin for textmode.js.
@@ -22,8 +22,6 @@ import { clearSynthState } from '../extensions/textmodifier';
  * cleanup when the plugin is removed.
  *
  * @category Workflow
- *
- * @see {@link https://code.textmode.art/api/textmode.synth.js/variables/SynthPlugin | SynthPlugin API reference}
  */
 export const SynthPlugin: TextmodePlugin = {
 	name: packageMetadata.name,

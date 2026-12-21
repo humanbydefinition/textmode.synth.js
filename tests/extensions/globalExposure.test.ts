@@ -1,7 +1,7 @@
 import { describe, it, expect, afterEach } from 'vitest';
-import '../../src/index';
-import { setFunction } from '../../src/extensions/public';
-import type { TransformDefinition } from '../../src/transforms/TransformDefinition';
+import '../../src/index.js';
+import { setFunction } from '../../src/extensions/public.js';
+import type { TransformDefinition } from '../../src/transforms/TransformDefinition.js';
 
 const STRIPES: TransformDefinition = {
 	name: 'stripes',
