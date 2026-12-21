@@ -7,8 +7,8 @@
  */
 
 // Types
-export * from './types';
+export * from './types.js';
 
 // Classes
-export { SynthChain, type TransformRecord } from './SynthChain';
-export { SynthSource } from './SynthSource';
+export { SynthChain, type TransformRecord } from './SynthChain.js';
+export { SynthSource } from './SynthSource.js';

@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import '../../src/index';
-import { osc, noise, solid, src, char, cellColor } from '../../src/api';
-import { compileSynthSource } from '../../src/compiler/SynthCompiler';
-import { CHANNEL_SAMPLERS } from '../../src/core/constants';
+import '../../src/index.js';
+import { osc, noise, solid, src, char, cellColor } from '../../src/api/index.js';
+import { compileSynthSource } from '../../src/compiler/SynthCompiler.js';
+import { CHANNEL_SAMPLERS } from '../../src/core/constants.js';
 
 /**
  * Phase 1 behavior fixtures. These characterize observable compilation behavior

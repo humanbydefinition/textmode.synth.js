@@ -10,8 +10,8 @@
  * compiler. It is not part of the package interface.
  */
 
-import type { NormalizedTransformDefinition, RegisteredTransform } from '../transforms/TransformDefinition';
-import { buildRegisteredTransform } from '../transforms/TransformDefinition';
+import type { NormalizedTransformDefinition, RegisteredTransform } from '../transforms/TransformDefinition.js';
+import { buildRegisteredTransform } from '../transforms/TransformDefinition.js';
 
 export class TransformCatalog {
 	private readonly _stacks = new Map<string, RegisteredTransform[]>();

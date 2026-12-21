@@ -15,17 +15,17 @@
  *   - GLSLGenerator: Assembles the final shader
  */
 
-import { SynthSource } from '../core/SynthSource';
-import type { CompiledSynthShader, ChainCompilationResult, CompilationTarget } from './types';
-import { FeedbackTracker } from './FeedbackTracker';
-import { ExternalLayerManager } from './ExternalLayerManager';
-import { TextmodeSourceManager } from './TextmodeSourceManager';
-import { TransformCodeGenerator } from './TransformCodeGenerator';
-import { ArgumentLowerer } from './ArgumentLowerer';
-import { generateFragmentShader, generateCharacterOutputCode } from './GLSLGenerator';
-import type { RegisteredTransform, NormalizedTransformInput } from '../transforms/TransformDefinition';
-import type { ExternalLayerReference } from '../core';
-import { COMBINE_TYPES, COORD_TYPES } from '../core/constants';
+import { SynthSource } from '../core/SynthSource.js';
+import type { CompiledSynthShader, ChainCompilationResult, CompilationTarget } from './types.js';
+import { FeedbackTracker } from './FeedbackTracker.js';
+import { ExternalLayerManager } from './ExternalLayerManager.js';
+import { TextmodeSourceManager } from './TextmodeSourceManager.js';
+import { TransformCodeGenerator } from './TransformCodeGenerator.js';
+import { ArgumentLowerer } from './ArgumentLowerer.js';
+import { generateFragmentShader, generateCharacterOutputCode } from './GLSLGenerator.js';
+import type { RegisteredTransform, NormalizedTransformInput } from '../transforms/TransformDefinition.js';
+import type { ExternalLayerReference } from '../core/index.js';
+import { COMBINE_TYPES, COORD_TYPES } from '../core/constants.js';
 
 /**
  * Compile a SynthSource chain into a complete MRT GLSL shader.

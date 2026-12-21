@@ -21,10 +21,10 @@
  * - Invalid values fail at compile time rather than silently falling back.
  */
 
-import type { SynthContext, SynthUniform, GLSLType } from '../core/types';
-import { getArrayValue, isModulatedArray, type ModulatedArray } from '../utils/ArrayUtils';
-import { createDynamicUpdater } from '../utils/SafeEvaluator';
-import type { NormalizedTransformInput } from '../transforms/TransformDefinition';
+import type { SynthContext, SynthUniform, GLSLType } from '../core/types.js';
+import { getArrayValue, isModulatedArray, type ModulatedArray } from '../utils/ArrayUtils.js';
+import { createDynamicUpdater } from '../utils/SafeEvaluator.js';
+import type { NormalizedTransformInput } from '../transforms/TransformDefinition.js';
 
 export interface LoweredArgument {
 	/** GLSL code to use in the function call. */

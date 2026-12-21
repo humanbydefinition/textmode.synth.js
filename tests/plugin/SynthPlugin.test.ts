@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { TextmodeLayer, TextmodePluginContext } from 'textmode.js';
 
-import type { LayerSynthState } from '../../src/core/types';
-import { SynthPlugin } from '../../src/plugin/SynthPlugin';
-import { getLayerSynthState, setLayerSynthState } from '../../src/lifecycle/layerState';
+import type { LayerSynthState } from '../../src/core/types.js';
+import { SynthPlugin } from '../../src/plugin/SynthPlugin.js';
+import { getLayerSynthState, setLayerSynthState } from '../../src/lifecycle/layerState.js';
 
 function createLayer(): TextmodeLayer {
 	return {} as TextmodeLayer;

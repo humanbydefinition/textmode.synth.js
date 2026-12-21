@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { collectExternalLayerRefs } from '../../src/utils/collectExternalLayerRefs';
-import { SynthSource } from '../../src/core/SynthSource';
-import type { ExternalLayerReference } from '../../src/core/types';
+import { collectExternalLayerRefs } from '../../src/utils/collectExternalLayerRefs.js';
+import { SynthSource } from '../../src/core/SynthSource.js';
+import type { ExternalLayerReference } from '../../src/core/types.js';
 import type { TextmodeLayer } from 'textmode.js';
 
 // Mock TextmodeLayer - just needs to be an object for reference equality

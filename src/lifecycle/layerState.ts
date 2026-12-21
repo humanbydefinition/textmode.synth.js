@@ -1,5 +1,5 @@
 import type { TextmodeLayer } from 'textmode.js';
-import type { LayerSynthState } from '../core/types';
+import type { LayerSynthState } from '../core/types.js';
 
 const states = new WeakMap<TextmodeLayer, LayerSynthState>();
 

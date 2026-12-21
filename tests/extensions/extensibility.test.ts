@@ -1,11 +1,11 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import '../../src/bootstrap';
-import { osc, noise, solid } from '../../src/api';
-import { setFunction } from '../../src/extensions/public';
-import { getRuntime } from '../../src/runtime/runtimeAccessor';
-import { compileSynthSource } from '../../src/compiler/SynthCompiler';
-import { SynthSource } from '../../src/core/SynthSource';
-import type { TransformDefinition } from '../../src/transforms/TransformDefinition';
+import '../../src/bootstrap.js';
+import { osc, noise, solid } from '../../src/api/index.js';
+import { setFunction } from '../../src/extensions/public.js';
+import { getRuntime } from '../../src/runtime/runtimeAccessor.js';
+import { compileSynthSource } from '../../src/compiler/SynthCompiler.js';
+import { SynthSource } from '../../src/core/SynthSource.js';
+import type { TransformDefinition } from '../../src/transforms/TransformDefinition.js';
 
 const STRIPES: TransformDefinition = {
 	name: 'stripes',

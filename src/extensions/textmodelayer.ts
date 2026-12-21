@@ -9,13 +9,13 @@
 
 import type { TextmodePluginContext } from 'textmode.js';
 import type { TextmodeLayer } from 'textmode.js';
-import type { SynthSource } from '../core/SynthSource';
-import { SynthSource as SynthSourceClass } from '../core/SynthSource';
-import type { LayerSynthState } from '../core/types';
-import { compileSynthSource } from '../compiler/SynthCompiler';
-import { CharacterResolver } from '../utils/CharacterResolver';
-import { synthDispose } from '../lifecycle/synthDispose';
-import { getLayerSynthState, setLayerSynthState } from '../lifecycle/layerState';
+import type { SynthSource } from '../core/SynthSource.js';
+import { SynthSource as SynthSourceClass } from '../core/SynthSource.js';
+import type { LayerSynthState } from '../core/types.js';
+import { compileSynthSource } from '../compiler/SynthCompiler.js';
+import { CharacterResolver } from '../utils/CharacterResolver.js';
+import { synthDispose } from '../lifecycle/synthDispose.js';
+import { getLayerSynthState, setLayerSynthState } from '../lifecycle/layerState.js';
 
 /**
  * Create a new LayerSynthState with default values.

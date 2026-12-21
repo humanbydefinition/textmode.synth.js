@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { TransformCatalog } from '../../src/runtime/TransformCatalog';
-import { normalizeDefinition } from '../../src/runtime/TransformValidator';
-import type { TransformDefinition } from '../../src/transforms/TransformDefinition';
+import { TransformCatalog } from '../../src/runtime/TransformCatalog.js';
+import { normalizeDefinition } from '../../src/runtime/TransformValidator.js';
+import type { TransformDefinition } from '../../src/transforms/TransformDefinition.js';
 
 function makeDef(name: string, glsl = 'return _c0;'): TransformDefinition {
 	return { name, type: 'color', inputs: [], glsl };

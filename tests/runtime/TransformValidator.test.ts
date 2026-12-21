@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { normalizeDefinition, TransformDefinitionError } from '../../src/runtime/TransformValidator';
-import type { TransformDefinition } from '../../src/transforms/TransformDefinition';
+import { normalizeDefinition, TransformDefinitionError } from '../../src/runtime/TransformValidator.js';
+import type { TransformDefinition } from '../../src/transforms/TransformDefinition.js';
 
 const VALID_DEFINITIONS: TransformDefinition[] = [
 	{

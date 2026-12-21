@@ -3,9 +3,9 @@ import {
 	generateFragmentShader,
 	generateCharacterOutputCode,
 	type ShaderGenerationOptions,
-} from '../../src/compiler/GLSLGenerator';
-import type { SynthUniform } from '../../src/core/types';
-import { CHANNEL_SAMPLERS } from '../../src/core/constants';
+} from '../../src/compiler/GLSLGenerator.js';
+import type { SynthUniform } from '../../src/core/types.js';
+import { CHANNEL_SAMPLERS } from '../../src/core/constants.js';
 
 describe('GLSLGenerator', () => {
 	describe('generateCharacterOutputCode', () => {

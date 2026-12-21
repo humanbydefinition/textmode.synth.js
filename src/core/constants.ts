@@ -2,7 +2,7 @@
  * Core constants for the textmode.js synthesis system.
  */
 
-import type { TextureChannel } from './types';
+import type { TextureChannel } from './types.js';
 
 /**
  * Mapping from texture channel to self-feedback sampler uniform name.

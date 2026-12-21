@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { createDynamicUpdater, setGlobalErrorCallback } from '../../src/utils/SafeEvaluator';
-import type { SynthContext } from '../../src/core/types';
+import { createDynamicUpdater, setGlobalErrorCallback } from '../../src/utils/SafeEvaluator.js';
+import type { SynthContext } from '../../src/core/types.js';
 
 describe('SafeEvaluator', () => {
 	let mockContext: SynthContext;

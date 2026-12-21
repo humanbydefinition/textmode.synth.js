@@ -5,9 +5,9 @@
  * shader from collected functions, uniforms, and main code.
  */
 
-import type { SynthUniform, CharacterMapping } from '../core/types';
-import type { ExternalLayerInfo, TextmodeSourceInfo } from './types';
-import { CHANNEL_SAMPLERS, CHANNEL_SUFFIXES } from '../core/constants';
+import type { SynthUniform, CharacterMapping } from '../core/types.js';
+import type { ExternalLayerInfo, TextmodeSourceInfo } from './types.js';
+import { CHANNEL_SAMPLERS, CHANNEL_SUFFIXES } from '../core/constants.js';
 
 /**
  * Options for shader generation.
