@@ -120,6 +120,7 @@ export type { ExtensionOptions, ExtensionRegistration, SourceFunction } from './
 
 import type { TextmodePlugin } from 'textmode.js';
 
+// Installed on `window` only by an explicit `exposeSynthGlobals()` call.
 declare global {
 	interface Window {
 		SynthPlugin?: TextmodePlugin;
@@ -143,24 +144,77 @@ declare global {
 	}
 }
 
-// UMD global exports
-if (typeof window !== 'undefined') {
-	window.SynthPlugin = SynthPlugin;
-	window.SynthSource = SynthSource;
-	window.cellColor = cellColor;
-	window.char = char;
-	window.charColor = charColor;
-	window.gradient = gradient;
-	window.moire = moire;
-	window.noise = noise;
-	window.osc = osc;
-	window.paint = paint;
-	window.plasma = plasma;
-	window.shape = shape;
-	window.solid = solid;
-	window.src = src;
-	window.voronoi = voronoi;
-	window.setGlobalErrorCallback = setGlobalErrorCallback;
-	window.setFunction = setFunction;
-	window.EASING_FUNCTIONS = EASING_FUNCTIONS;
+// Browser-global exposure is opt-in. Importing this package never writes to
+// `window`: ESM consumers use the named exports above, and UMD consumers use
+// the `TextmodeSynth` bundle namespace. Live-coding hosts that expect bare
+// globals (for example `noise(...)` without imports) call
+// {@link exposeSynthGlobals} explicitly and {@link restoreSynthGlobals} to
+// restore the host page's previous property descriptors.
+import { GlobalExposureAdapter } from './runtime/GlobalExposureAdapter.js';
+
+const synthGlobalExposure = new GlobalExposureAdapter();
+
+const SYNTH_GLOBALS: ReadonlyArray<readonly [string, unknown]> = [
+	['SynthPlugin', SynthPlugin],
+	['SynthSource', SynthSource],
+	['cellColor', cellColor],
+	['char', char],
+	['charColor', charColor],
+	['gradient', gradient],
+	['moire', moire],
+	['noise', noise],
+	['osc', osc],
+	['paint', paint],
+	['plasma', plasma],
+	['shape', shape],
+	['solid', solid],
+	['src', src],
+	['voronoi', voronoi],
+	['setGlobalErrorCallback', setGlobalErrorCallback],
+	['setFunction', setFunction],
+	['EASING_FUNCTIONS', EASING_FUNCTIONS],
+];
+
+/**
+ * Install synth entry points as browser globals for live-coding hosts.
+ *
+ * Records the previous descriptor of every name it replaces; call
+ * {@link restoreSynthGlobals} (or the returned function) to restore the host
+ * page's original values. Each returned function is idempotent. Overlapping
+ * handles unwind in stack order; restoring an outer handle first marks it for
+ * removal after inner handles restore. Calling {@link restoreSynthGlobals}
+ * restores every active handle, and their returned functions then do nothing.
+ * Safe to call when no `window` exists (Node.js): exposure is skipped entirely.
+ *
+ * @returns Idempotent restore function that undoes this exposure.
+ *
+ * @example
+ * ```ts
+ * import { exposeSynthGlobals } from 'textmode.synth.js';
+ *
+ * const restore = exposeSynthGlobals();
+ * // Bare globals such as `noise` and `osc` are now available to evaluated sketches.
+ * restore();
+ * ```
+ */
+export function exposeSynthGlobals(): () => void {
+	return synthGlobalExposure.exposeMany(SYNTH_GLOBALS);
+}
+
+/**
+ * Restore browser globals overwritten by {@link exposeSynthGlobals}.
+ *
+ * Restores all active handles and their names in reverse exposure order.
+ * Returned restore functions become no-ops after this call.
+ *
+ * @example
+ * ```ts
+ * import { exposeSynthGlobals, restoreSynthGlobals } from 'textmode.synth.js';
+ *
+ * exposeSynthGlobals();
+ * restoreSynthGlobals();
+ * ```
+ */
+export function restoreSynthGlobals(): void {
+	synthGlobalExposure.restoreAll();
 }

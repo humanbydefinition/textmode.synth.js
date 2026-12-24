@@ -43,6 +43,50 @@ Use it to build and modify synthesis chains through live coding.
 Follow the [official installation guide](https://code.textmode.art/docs/installation) to install
 `textmode.synth.js` alongside `textmode.js` with npm or browser-ready UMD bundles.
 
+### Migrating script tags
+
+Load the core UMD bundle first and the add-on second. Replace the former bare
+`SynthPlugin` global with the namespace export. Adjust these paths to your local bundles.
+
+```html
+<script src="./textmode.umd.js"></script>
+<script src="./textmode.synth.umd.js"></script>
+<script>
+  const t = textmode.create({ plugins: [TextmodeSynth.SynthPlugin] });
+  t.draw(() => t.print('A', 0, 0));
+</script>
+```
+
+For ES modules, keep using `import { SynthPlugin } from 'textmode.synth.js'`.
+
+Custom sources registered with `setFunction` own their chain methods and any globals they expose.
+Call the registration's `dispose()` to release them. Disposing an older registration preserves
+newer replacements. A failed batch restores both the prototype and the page.
+
+### Browser globals are opt-in
+
+Importing this package never writes to `window`. ESM consumers use the named imports
+(`noise`, `osc`, `SynthPlugin`, ...); UMD consumers use the `TextmodeSynth` bundle
+namespace. Live-coding hosts that evaluate sketches expecting bare globals such as
+`noise(...)` must opt in explicitly:
+
+```ts
+import { exposeSynthGlobals } from 'textmode.synth.js';
+
+const restore = exposeSynthGlobals();
+// ... evaluated sketches can use bare globals ...
+restore(); // restores the host page's previous values
+```
+
+`exposeSynthGlobals()` checks the full name list before it writes, then restores every
+successful write if a later property write fails. A preexisting page global (for
+example `window.noise = 123`) keeps its exact property descriptor after restoration.
+Each returned function owns one exposure and is safe to call more than once. If hosts
+overlap, restore each handle in stack order. Restoring an outer handle first marks it
+for removal after the inner handles restore. `restoreSynthGlobals()` restores every
+active exposure and makes all returned handles no-ops. This replaces the previous
+behavior where importing the package unconditionally overwrote those globals.
+
 ## Next steps
 
 - **[Read the synth documentation](https://code.textmode.art/docs/live-coding-synth-textmode-art)** for synthesis workflows and examples.

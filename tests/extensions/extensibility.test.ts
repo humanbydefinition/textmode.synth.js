@@ -274,7 +274,8 @@ describe('transform extensibility', () => {
 			// The chain remains compilable with its captured definition.
 			expect(compileSynthSource(chain).fragmentSource).toBe(shader);
 			// New chains now fail fast at construction.
-			expect(() => stripesChain(12)).toThrow(/Unknown transform "stripes"/);
+			expect(new SynthSource()).not.toHaveProperty('stripes');
+			expect(() => new SynthSource().transform('stripes')).toThrow(/Unknown transform "stripes"/);
 		});
 	});
 
@@ -309,7 +310,8 @@ describe('transform extensibility', () => {
 
 			// Dispose the original: the method is removed entirely.
 			first.dispose();
-			expect(() => stripesChain()).toThrow(/Unknown transform/);
+			expect(new SynthSource()).not.toHaveProperty('stripes');
+			expect(() => new SynthSource().transform('stripes')).toThrow(/Unknown transform/);
 		});
 
 		it('disposing an older shadowed handle does not remove the newer registration', () => {
