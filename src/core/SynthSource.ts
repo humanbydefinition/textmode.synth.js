@@ -4,12 +4,12 @@ import type {
 	ExternalLayerReference,
 	TextmodeSourceReference,
 	UpdatableTextmodeSource,
-} from './types.js';
-import { SynthChain, type TransformRecord } from './SynthChain.js';
-import { getRuntime } from '../runtime/runtimeAccessor.js';
-import type { SynthRuntime } from '../runtime/SynthRuntime.js';
-import type { RegisteredTransform } from '../transforms/TransformDefinition.js';
-import { generateSourceId, isTextmodeSourceLike } from '../utils/TextmodeSourceGuard.js';
+} from './types';
+import { SynthChain, type TransformRecord } from './SynthChain';
+import { getRuntime } from '../runtime/runtimeAccessor';
+import type { SynthRuntime } from '../runtime/SynthRuntime';
+import type { RegisteredTransform } from '../transforms/TransformDefinition';
+import { generateSourceId, isTextmodeSourceLike } from '../utils/TextmodeSourceGuard';
 
 /**
  * Options for creating a new SynthSource.

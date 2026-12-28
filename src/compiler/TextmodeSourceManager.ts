@@ -5,8 +5,8 @@
  * and generates appropriate uniform names for texture sampling.
  */
 
-import type { TextmodeSourceReference } from '../core/types.js';
-import type { CompilationTarget } from './types.js';
+import type { TextmodeSourceReference } from '../core/types';
+import type { CompilationTarget } from './types';
 
 /**
  * Information about a TextmodeSource used in the shader.

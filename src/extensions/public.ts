@@ -9,9 +9,9 @@
  * @module
  */
 
-import type { TransformDefinition } from '../transforms/TransformDefinition.js';
-import type { ExtensionOptions, ExtensionRegistration } from '../runtime/types.js';
-import { getRuntime } from '../runtime/runtimeAccessor.js';
+import type { TransformDefinition } from '../transforms/TransformDefinition';
+import type { ExtensionOptions, ExtensionRegistration } from '../runtime/types';
+import { getRuntime } from '../runtime/runtimeAccessor';
 
 /**
  * Register one or more transform definitions using Hydra's `setFunction()`

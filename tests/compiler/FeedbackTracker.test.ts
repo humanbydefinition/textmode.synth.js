@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { FeedbackTracker } from '../../src/compiler/FeedbackTracker.js';
+import { FeedbackTracker } from '../../src/compiler/FeedbackTracker';
 
 describe('FeedbackTracker', () => {
 	let tracker: FeedbackTracker;

@@ -5,9 +5,9 @@
  * enabling effects like rotation, scaling, scrolling, and tiling.
  */
 
-import { defineTransform, type TransformDefinition } from '../TransformDefinition.js';
-import { TT_COORD } from '../../core/constants.js';
-import type { SynthParameterValue } from '../../core/types.js';
+import { defineTransform, type TransformDefinition } from '../TransformDefinition';
+import { TT_COORD } from '../../core/constants';
+import type { SynthParameterValue } from '../../core/types';
 
 function createScrollTransform(axis: 'x' | 'y'): TransformDefinition {
 	const name = axis === 'x' ? 'scrollX' : 'scrollY';
@@ -339,7 +339,7 @@ export const COORD_TRANSFORMS: TransformDefinition[] = [
 
 // ── Type Declarations ──────────────────────────────────────────────────────────
 
-declare module '../../core/SynthSource.js' {
+declare module '../../core/SynthSource' {
 	interface SynthSource {
 		/**
 		 * Rotate coordinates.

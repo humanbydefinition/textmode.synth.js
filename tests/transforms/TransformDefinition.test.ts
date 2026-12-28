@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { defineTransform, type TransformDefinition } from '../../src/transforms/TransformDefinition.js';
+import { defineTransform, type TransformDefinition } from '../../src/transforms/TransformDefinition';
 
 describe('TransformDefinition', () => {
 	describe('defineTransform', () => {

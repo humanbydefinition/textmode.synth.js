@@ -1,5 +1,5 @@
-import type { SynthParameterValue } from './types.js';
-import type { RegisteredTransform } from '../transforms/TransformDefinition.js';
+import type { SynthParameterValue } from './types';
+import type { RegisteredTransform } from '../transforms/TransformDefinition';
 
 /**
  * A recorded transform in the synthesis chain.

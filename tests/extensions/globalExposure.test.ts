@@ -1,18 +1,18 @@
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
-import type { TransformDefinition } from '../../src/transforms/TransformDefinition.js';
+import type { TransformDefinition } from '../../src/transforms/TransformDefinition';
 
-type SynthApi = typeof import('../../src/index.js');
+type SynthApi = typeof import('../../src/index');
 
 let synthApi: SynthApi | undefined;
 
 async function loadSynthApi(): Promise<SynthApi> {
-	synthApi ??= await import('../../src/index.js');
+	synthApi ??= await import('../../src/index');
 	return synthApi;
 }
 
 async function loadSetFunction(): Promise<SynthApi['setFunction']> {
 	await loadSynthApi();
-	const { setFunction } = await import('../../src/extensions/public.js');
+	const { setFunction } = await import('../../src/extensions/public');
 	return setFunction;
 }
 

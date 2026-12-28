@@ -1,6 +1,6 @@
-import type { ExternalLayerInfo, CompilationTarget } from './types.js';
-import type { ExternalLayerReference } from '../core/types.js';
-import { updateChannelUsage } from './channels.js';
+import type { ExternalLayerInfo, CompilationTarget } from './types';
+import type { ExternalLayerReference } from '../core/types';
+import { updateChannelUsage } from './channels';
 
 /**
  * Manages external layer references and uniform prefix generation.

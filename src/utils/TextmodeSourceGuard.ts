@@ -2,7 +2,7 @@
  * TextmodeSource guard helpers for sampler arguments.
  */
 
-import type { UpdatableTextmodeSource } from '../core/types.js';
+import type { UpdatableTextmodeSource } from '../core/types';
 
 /**
  * Duck-type check for TextmodeSource instances (TextmodeImage / TextmodeVideo).

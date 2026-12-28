@@ -8,9 +8,9 @@ import {
 	extendTextmodifierBpm,
 	extendTextmodifierSeed,
 	extendTextmodifierSynth,
-} from '../extensions/index.js';
-import { ShaderManager, synthDispose, synthRender } from '../lifecycle/index.js';
-import { clearSynthState } from '../extensions/textmodifier.js';
+} from '../extensions/index';
+import { ShaderManager, synthDispose, synthRender } from '../lifecycle/index';
+import { clearSynthState } from '../extensions/textmodifier';
 
 /**
  * textmode.synth.js plugin for textmode.js.

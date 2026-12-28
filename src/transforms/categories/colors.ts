@@ -5,9 +5,9 @@
  * brightness, contrast, saturation, hue shifting, and color manipulation.
  */
 
-import { defineTransform, type TransformDefinition, type TransformInput } from '../TransformDefinition.js';
-import { TT_COLOR } from '../../core/constants.js';
-import type { SynthParameterValue } from '../../core/types.js';
+import { defineTransform, type TransformDefinition, type TransformInput } from '../TransformDefinition';
+import { TT_COLOR } from '../../core/constants';
+import type { SynthParameterValue } from '../../core/types';
 
 const CHANNEL_INPUTS: TransformInput[] = [
 	{ name: 'scale', type: 'float', default: 1.0 },
@@ -262,7 +262,7 @@ export const COLOR_TRANSFORMS: TransformDefinition[] = [
 
 // ── Type Declarations ──────────────────────────────────────────────────────────
 
-declare module '../../core/SynthSource.js' {
+declare module '../../core/SynthSource' {
 	interface SynthSource {
 		/**
 		 * Adjust brightness.

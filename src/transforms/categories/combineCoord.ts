@@ -5,9 +5,9 @@
  * of another, enabling effects like displacement and warping.
  */
 
-import { defineTransform, type TransformDefinition } from '../TransformDefinition.js';
-import { TT_COMBINE_COORD } from '../../core/constants.js';
-import type { SynthParameterValue } from '../../core/types.js';
+import { defineTransform, type TransformDefinition } from '../TransformDefinition';
+import { TT_COMBINE_COORD } from '../../core/constants';
+import type { SynthParameterValue } from '../../core/types';
 
 function createModulateScrollTransform(axis: 'x' | 'y'): TransformDefinition {
 	const name = axis === 'x' ? 'modulateScrollX' : 'modulateScrollY';
@@ -178,7 +178,7 @@ export const COMBINE_COORD_TRANSFORMS: TransformDefinition[] = [
 
 // ── Type Declarations ──────────────────────────────────────────────────────────
 
-declare module '../../core/SynthSource.js' {
+declare module '../../core/SynthSource' {
 	interface SynthSource {
 		/**
 		 * Modulate coordinates using another source.

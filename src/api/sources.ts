@@ -4,10 +4,10 @@
  * @module
  */
 
-import type { SynthContext, SynthParameterValue, UpdatableTextmodeSource } from '../core/types.js';
-import { SynthSource } from '../core/SynthSource.js';
-import { getRuntime } from '../runtime/runtimeAccessor.js';
-import type { SourceFunction } from '../runtime/types.js';
+import type { SynthContext, SynthParameterValue, UpdatableTextmodeSource } from '../core/types';
+import { SynthSource } from '../core/SynthSource';
+import { getRuntime } from '../runtime/runtimeAccessor';
+import type { SourceFunction } from '../runtime/types';
 import type { TextmodeLayer } from 'textmode.js';
 import { TextmodeSource } from 'textmode.js';
 

@@ -5,9 +5,9 @@
  * They are the starting point of most synth chains.
  */
 
-import { defineTransform, type TransformDefinition } from '../TransformDefinition.js';
-import { CHANNEL_SAMPLERS, TT_SRC } from '../../core/constants.js';
-import type { SynthParameterValue } from '../../core/types.js';
+import { defineTransform, type TransformDefinition } from '../TransformDefinition';
+import { CHANNEL_SAMPLERS, TT_SRC } from '../../core/constants';
+import type { SynthParameterValue } from '../../core/types';
 
 export const osc = defineTransform({
 	name: 'osc',
@@ -211,7 +211,7 @@ export const SOURCE_TRANSFORMS: TransformDefinition[] = [
 
 // ── Type Declarations ──────────────────────────────────────────────────────────
 
-declare module '../../core/SynthSource.js' {
+declare module '../../core/SynthSource' {
 	interface SynthSource {
 		/**
 		 * Generate oscillating patterns using sine waves.

@@ -71,18 +71,18 @@
  */
 
 // Initialize the synth system (runs on import)
-import './bootstrap.js';
+import './bootstrap';
 
 // Extend textmode.js interfaces (imported for side effects)
-import './augmentations/index.js';
+import './augmentations/index';
 
-import { SynthPlugin } from './plugin/index.js';
+import { SynthPlugin } from './plugin/index';
 export { SynthPlugin };
 
-import { SynthSource } from './core/SynthSource.js';
+import { SynthSource } from './core/SynthSource';
 export { SynthSource };
 
-export type { SynthParameterValue, SynthContext } from './core/types.js';
+export type { SynthParameterValue, SynthContext } from './core/types';
 
 import {
 	cellColor,
@@ -98,25 +98,25 @@ import {
 	solid,
 	src,
 	voronoi,
-} from './api/index.js';
+} from './api/index';
 export { cellColor, char, charColor, gradient, moire, noise, osc, paint, plasma, shape, solid, src, voronoi };
 
-import { EASING_FUNCTIONS } from './utils/ArrayUtils.js';
+import { EASING_FUNCTIONS } from './utils/ArrayUtils';
 export { EASING_FUNCTIONS };
-export type { ModulatedArray, EasingFunction } from './utils/ArrayUtils.js';
+export type { ModulatedArray, EasingFunction } from './utils/ArrayUtils';
 
 // Error handling for live coding environments
-import { setGlobalErrorCallback } from './utils/SafeEvaluator.js';
+import { setGlobalErrorCallback } from './utils/SafeEvaluator';
 export { setGlobalErrorCallback };
-export type { DynamicErrorCallback } from './utils/SafeEvaluator.js';
+export type { DynamicErrorCallback } from './utils/SafeEvaluator';
 
 // Transform extensibility
-import { setFunction } from './extensions/public.js';
+import { setFunction } from './extensions/public';
 export { setFunction };
 
-export type { SynthTransformType, TransformInput } from './core/types.js';
-export type { TransformDefinition } from './transforms/TransformDefinition.js';
-export type { ExtensionOptions, ExtensionRegistration, SourceFunction } from './runtime/types.js';
+export type { SynthTransformType, TransformInput } from './core/types';
+export type { TransformDefinition } from './transforms/TransformDefinition';
+export type { ExtensionOptions, ExtensionRegistration, SourceFunction } from './runtime/types';
 
 import type { TextmodePlugin } from 'textmode.js';
 
@@ -150,7 +150,7 @@ declare global {
 // globals (for example `noise(...)` without imports) call
 // {@link exposeSynthGlobals} explicitly and {@link restoreSynthGlobals} to
 // restore the host page's previous property descriptors.
-import { GlobalExposureAdapter } from './runtime/GlobalExposureAdapter.js';
+import { GlobalExposureAdapter } from './runtime/GlobalExposureAdapter';
 
 const synthGlobalExposure = new GlobalExposureAdapter();
 

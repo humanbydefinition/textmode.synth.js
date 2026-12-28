@@ -5,9 +5,9 @@
  * blending modes like add, multiply, blend, difference, and layer.
  */
 
-import { defineTransform, type TransformDefinition } from '../TransformDefinition.js';
-import { TT_COMBINE } from '../../core/constants.js';
-import type { SynthParameterValue } from '../../core/types.js';
+import { defineTransform, type TransformDefinition } from '../TransformDefinition';
+import { TT_COMBINE } from '../../core/constants';
+import type { SynthParameterValue } from '../../core/types';
 
 const GLSL_MIX_RESULT = `
 	vec3 outRgb = mix(_c0.rgb, result, amount);
@@ -203,7 +203,7 @@ export const COMBINE_TRANSFORMS: TransformDefinition[] = [
 
 // ── Type Declarations ──────────────────────────────────────────────────────────
 
-declare module '../../core/SynthSource.js' {
+declare module '../../core/SynthSource' {
 	interface SynthSource {
 		/**
 		 * Add another source.

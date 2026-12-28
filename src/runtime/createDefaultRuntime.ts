@@ -6,9 +6,9 @@
  * runtime so static built-in exports and chain methods resolve it.
  */
 
-import { SynthSource } from '../core/SynthSource.js';
-import { ALL_TRANSFORMS } from '../transforms/categories/index.js';
-import { SynthRuntime, makeActiveRuntime } from './SynthRuntime.js';
+import { SynthSource } from '../core/SynthSource';
+import { ALL_TRANSFORMS } from '../transforms/categories/index';
+import { SynthRuntime, makeActiveRuntime } from './SynthRuntime';
 
 let cached: SynthRuntime | null = null;
 

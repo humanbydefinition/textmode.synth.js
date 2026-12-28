@@ -5,7 +5,7 @@
  * similar to Hydra's array functionality.
  */
 
-import type { SynthContext } from '../core/types.js';
+import type { SynthContext } from '../core/types';
 
 /**
  * Easing functions from https://gist.github.com/gre/1650294

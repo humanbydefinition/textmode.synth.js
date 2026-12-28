@@ -8,11 +8,11 @@
 
 import type { TextmodeFramebuffer, TextmodeShader } from 'textmode.js';
 import type { TextmodeLayer } from 'textmode.js';
-import type { SynthSource } from './SynthSource.js';
-import type { CompiledSynthShader } from '../compiler/types.js';
-import type { CharacterResolver } from '../utils/CharacterResolver.js';
+import type { SynthSource } from './SynthSource';
+import type { CompiledSynthShader } from '../compiler/types';
+import type { CharacterResolver } from '../utils/CharacterResolver';
 import { TextmodeSource } from 'textmode.js';
-import { TT_SRC, TT_COORD, TT_COLOR, TT_COMBINE, TT_COMBINE_COORD } from './constants.js';
+import { TT_SRC, TT_COORD, TT_COLOR, TT_COMBINE, TT_COMBINE_COORD } from './constants';
 
 /**
  * Transform type categories determining how functions compose in the shader pipeline.

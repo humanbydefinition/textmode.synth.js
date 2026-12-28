@@ -6,7 +6,7 @@
  * is returned, allowing rendering to continue with safe defaults.
  */
 
-import type { SynthContext } from '../core/types.js';
+import type { SynthContext } from '../core/types';
 
 /**
  * Callback signature for dynamic parameter evaluation errors.

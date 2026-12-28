@@ -2,7 +2,7 @@
  * Shared runtime types for the extensibility layer.
  */
 
-import type { SynthSource } from '../core/SynthSource.js';
+import type { SynthSource } from '../core/SynthSource';
 
 /**
  * A standalone function that starts a source chain.
