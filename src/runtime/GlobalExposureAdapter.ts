@@ -48,7 +48,7 @@ export class GlobalExposureAdapter {
 		if (!target) return () => undefined;
 
 		const names = new Set<string>();
-		const planned: Array<{ name: string; previous: PreviousDescriptor; value: unknown }> = [];
+		const planned: { name: string; previous: PreviousDescriptor; value: unknown }[] = [];
 		for (const [name, value] of bindings) {
 			if (names.has(name)) {
 				throw new TypeError(`Global exposure contains the duplicate name "${name}".`);

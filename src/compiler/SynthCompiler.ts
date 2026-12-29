@@ -338,7 +338,7 @@ class SynthCompiler {
 	/**
 	 * Identify coordinate transform indices for reverse-order application.
 	 */
-	private _identifyCoordTransforms(defs: Array<RegisteredTransform | undefined>): number[] {
+	private _identifyCoordTransforms(defs: (RegisteredTransform | undefined)[]): number[] {
 		const coordWrapperIndices: number[] = [];
 		for (let i = 0; i < defs.length; i++) {
 			const def = defs[i];

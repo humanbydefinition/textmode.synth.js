@@ -289,7 +289,7 @@ export const TRANSFORM_TYPE_INFO: Record<
 	SynthTransformType,
 	{
 		returnType: string;
-		args: Array<{ type: string; name: string }>;
+		args: { type: string; name: string }[];
 	}
 > = {
 	[TT_SRC]: {

@@ -154,7 +154,7 @@ import { GlobalExposureAdapter } from './runtime/GlobalExposureAdapter';
 
 const synthGlobalExposure = new GlobalExposureAdapter();
 
-const SYNTH_GLOBALS: ReadonlyArray<readonly [string, unknown]> = [
+const SYNTH_GLOBALS: readonly (readonly [string, unknown])[] = [
 	['SynthPlugin', SynthPlugin],
 	['SynthSource', SynthSource],
 	['cellColor', cellColor],

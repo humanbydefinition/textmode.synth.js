@@ -64,6 +64,7 @@ export class ShaderManager {
 			if (this._isDisposed) shader.dispose();
 			else this._shader = shader;
 		} catch (err) {
+			// eslint-disable-next-line no-console -- Surface async copy shader compilation failures.
 			console.warn('[textmode.synth.js] Failed to compile copy shader:', err);
 		} finally {
 			this._isCompiling = false;
