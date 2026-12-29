@@ -8,8 +8,8 @@ import {
 	extendTextmodifierBpm,
 	extendTextmodifierSeed,
 	extendTextmodifierSynth,
-} from '../extensions/index';
-import { ShaderManager, synthDispose, synthRender } from '../lifecycle/index';
+} from '../extensions';
+import { ShaderManager, synthDispose, synthRender } from '../lifecycle';
 import { clearSynthState } from '../extensions/textmodifier';
 
 /**

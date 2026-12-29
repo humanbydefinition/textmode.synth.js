@@ -56,13 +56,29 @@ export type EasingFunction = keyof typeof EASING_FUNCTIONS | ((t: number) => num
  * {@includeCode ../../examples/ModulatedArray/arrays/sketch.js}
  */
 export interface ModulatedArray extends Array<number> {
-	/** Speed multiplier for array cycling @ignore */
+	/**
+	 * Speed multiplier for array cycling.
+	 *
+	 * @ignore
+	 */
 	_speed?: number;
-	/** Smoothing amount (0-1) for interpolation @ignore */
+	/**
+	 * Smoothing amount (0-1) for interpolation.
+	 *
+	 * @ignore
+	 */
 	_smooth?: number;
-	/** Easing function for interpolation @ignore */
+	/**
+	 * Easing function for interpolation.
+	 *
+	 * @ignore
+	 */
 	_ease?: (t: number) => number;
-	/** Time offset for array cycling @ignore */
+	/**
+	 * Time offset for array cycling.
+	 *
+	 * @ignore
+	 */
 	_offset?: number;
 
 	/**
@@ -176,7 +192,7 @@ export function initArrayUtils(): void {
 
 	// Define methods as non-enumerable to prevent pollution in for...in loops
 	Object.defineProperty(Array.prototype, 'fast', {
-		value: function (this: ModulatedArray, speed = 1) {
+		value(this: ModulatedArray, speed = 1) {
 			this._speed = speed;
 			return this;
 		},
@@ -186,7 +202,7 @@ export function initArrayUtils(): void {
 	});
 
 	Object.defineProperty(Array.prototype, 'smooth', {
-		value: function (this: ModulatedArray, smooth = 1) {
+		value(this: ModulatedArray, smooth = 1) {
 			this._smooth = smooth;
 			return this;
 		},
@@ -196,7 +212,7 @@ export function initArrayUtils(): void {
 	});
 
 	Object.defineProperty(Array.prototype, 'ease', {
-		value: function (this: ModulatedArray, ease: EasingFunction = 'linear') {
+		value(this: ModulatedArray, ease: EasingFunction = 'linear') {
 			if (typeof ease === 'function') {
 				this._smooth = 1;
 				this._ease = ease;
@@ -212,7 +228,7 @@ export function initArrayUtils(): void {
 	});
 
 	Object.defineProperty(Array.prototype, 'offset', {
-		value: function (this: ModulatedArray, offset = 0.5) {
+		value(this: ModulatedArray, offset = 0.5) {
 			this._offset = offset % 1.0;
 			return this;
 		},
@@ -222,7 +238,7 @@ export function initArrayUtils(): void {
 	});
 
 	Object.defineProperty(Array.prototype, 'fit', {
-		value: function (this: ModulatedArray, low = 0, high = 1): ModulatedArray {
+		value(this: ModulatedArray, low = 0, high = 1): ModulatedArray {
 			const lowest = Math.min(...this);
 			const highest = Math.max(...this);
 			const newArr = this.map((num) => map(num, lowest, highest, low, high)) as ModulatedArray;

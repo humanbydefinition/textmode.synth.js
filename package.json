@@ -68,8 +68,8 @@
 	"devDependencies": {
 		"@textmode/build": "^0.5.0",
 		"@textmode/docs": "^0.8.0",
-		"@textmode/lint": "^0.2.0",
-		"@textmode/release": "^0.4.0",
+		"@textmode/lint": "^0.3.0",
+		"@textmode/release": "^0.4.1",
 		"@textmode/tsconfig": "^0.6.0",
 		"@types/node": "^26.4.1",
 		"textmode.js": "^0.20.0-beta.1",

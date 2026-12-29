@@ -356,6 +356,7 @@ declare module '../../core/SynthSource' {
 		 * and recursive patterns. Equivalent to hydra's `src(o0)` (self-reference).
 		 *
 		 * To sample from another layer, use the top-level `src(layer)` function instead.
+		 *
 		 * @category Sources & Sampling
 		 *
 		 * @example

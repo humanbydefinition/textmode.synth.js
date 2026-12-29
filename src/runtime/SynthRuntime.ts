@@ -47,7 +47,7 @@ export class SynthRuntime {
 
 	private readonly _bindings: TransformBindings;
 
-	public constructor(options: SynthRuntimeOptions) {
+	constructor(options: SynthRuntimeOptions) {
 		this.catalog = new TransformCatalog();
 		this.name = options.name ?? 'default';
 		this._bindings = new TransformBindings(options.prototype, options.createSource);

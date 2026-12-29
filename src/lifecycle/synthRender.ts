@@ -5,12 +5,10 @@
  * to prevent WebGL errors from incomplete uniform state.
  */
 
-import type { TextmodeLayer } from 'textmode.js';
-import type { TextmodeFont, TextmodeShader } from 'textmode.js';
-import type { TextmodeFramebuffer, Textmodifier } from 'textmode.js';
+import type { TextmodeFont, TextmodeFramebuffer, TextmodeLayer, TextmodeShader, Textmodifier } from 'textmode.js';
 import { compileSynthSource } from '../compiler/SynthCompiler';
 import { CHANNEL_SUFFIXES, CHANNEL_SAMPLERS } from '../core/constants';
-import { collectExternalLayerRefs, collectTextmodeSourceRefs } from '../utils/index';
+import { collectExternalLayerRefs, collectTextmodeSourceRefs } from '../utils';
 import { getInstanceBpm, getInstanceSeed } from '../extensions/textmodifier';
 import type { SynthContext, LayerSynthState } from '../core/types';
 import { getLayerSynthState } from './layerState';

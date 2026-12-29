@@ -51,17 +51,17 @@ export class SynthChain {
 	}
 
 	/**
-	 * Get all transforms in this chain (readonly view).
-	 */
-	public get transforms(): readonly TransformRecord[] {
-		return this._transforms;
-	}
-
-	/**
 	 * Push a transform to this chain (internal mutation).
 	 */
 	public push(record: TransformRecord): void {
 		this._transforms.push(record);
+	}
+
+	/**
+	 * Get all transforms in this chain (readonly view).
+	 */
+	public get transforms(): readonly TransformRecord[] {
+		return this._transforms;
 	}
 
 	/**

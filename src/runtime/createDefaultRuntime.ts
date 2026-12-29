@@ -7,7 +7,7 @@
  */
 
 import { SynthSource } from '../core/SynthSource';
-import { ALL_TRANSFORMS } from '../transforms/categories/index';
+import { ALL_TRANSFORMS } from '../transforms/categories';
 import { SynthRuntime, makeActiveRuntime } from './SynthRuntime';
 
 let cached: SynthRuntime | null = null;

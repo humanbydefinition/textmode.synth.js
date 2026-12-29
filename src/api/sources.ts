@@ -8,8 +8,7 @@ import type { SynthContext, SynthParameterValue, UpdatableTextmodeSource } from 
 import { SynthSource } from '../core/SynthSource';
 import { getRuntime } from '../runtime/runtimeAccessor';
 import type { SourceFunction } from '../runtime/types';
-import type { TextmodeLayer } from 'textmode.js';
-import { TextmodeSource } from 'textmode.js';
+import type { TextmodeLayer, TextmodeSource } from 'textmode.js';
 
 /**
  * Resolve a registered standalone source function by name.

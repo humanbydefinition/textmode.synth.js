@@ -74,9 +74,9 @@
 import './bootstrap';
 
 // Extend textmode.js interfaces (imported for side effects)
-import './augmentations/index';
+import './augmentations';
 
-import { SynthPlugin } from './plugin/index';
+import { SynthPlugin } from './plugin';
 export { SynthPlugin };
 
 import { SynthSource } from './core/SynthSource';
@@ -98,7 +98,7 @@ import {
 	solid,
 	src,
 	voronoi,
-} from './api/index';
+} from './api';
 export { cellColor, char, charColor, gradient, moire, noise, osc, paint, plasma, shape, solid, src, voronoi };
 
 import { EASING_FUNCTIONS } from './utils/ArrayUtils';

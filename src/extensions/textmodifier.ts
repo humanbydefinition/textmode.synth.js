@@ -6,8 +6,7 @@
  * - `seed()` - Set seed for deterministic randomness (per-instance)
  */
 
-import type { TextmodePluginContext } from 'textmode.js';
-import type { Textmodifier } from 'textmode.js';
+import type { TextmodePluginContext, Textmodifier } from 'textmode.js';
 import type { SynthSource } from '../core/SynthSource';
 
 /**
@@ -58,7 +57,7 @@ export function getInstanceSeed(textmodifier: Textmodifier): number | null {
  */
 export function extendTextmodifierBpm(api: TextmodePluginContext): void {
 	api.defineExtension('textmodifier', 'bpm', {
-		value: function (this: Textmodifier, value: number): number {
+		value(this: Textmodifier, value: number): number {
 			getSynthState(this).bpm = value;
 			return value;
 		},
@@ -70,7 +69,7 @@ export function extendTextmodifierBpm(api: TextmodePluginContext): void {
  */
 export function extendTextmodifierSeed(api: TextmodePluginContext): void {
 	api.defineExtension('textmodifier', 'seed', {
-		value: function (this: Textmodifier, value: number | null): number | null {
+		value(this: Textmodifier, value: number | null): number | null {
 			getSynthState(this).seed = value;
 			return value;
 		},
@@ -83,7 +82,7 @@ export function extendTextmodifierSeed(api: TextmodePluginContext): void {
  */
 export function extendTextmodifierSynth(api: TextmodePluginContext): void {
 	api.defineExtension('textmodifier', 'synth', {
-		value: function (this: Textmodifier, source: SynthSource | (() => SynthSource)): void {
+		value(this: Textmodifier, source: SynthSource | (() => SynthSource)): void {
 			this.layers.base.synth(source);
 		},
 	});

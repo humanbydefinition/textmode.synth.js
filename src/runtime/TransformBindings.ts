@@ -43,6 +43,7 @@ export class TransformBindings {
 	private readonly _bindings = new Map<string, BindingEntry[]>();
 	private readonly _global = new GlobalExposureAdapter();
 	private readonly _createSource: () => SynthSource;
+	private readonly _prototype: object;
 
 	/**
 	 * Create the binding coordinator.
@@ -50,12 +51,10 @@ export class TransformBindings {
 	 * @param prototype The prototype that receives chain methods.
 	 * @param createSource Factory for new SynthSource instances.
 	 */
-	public constructor(prototype: object, createSource: () => SynthSource) {
+	constructor(prototype: object, createSource: () => SynthSource) {
 		this._prototype = prototype;
 		this._createSource = createSource;
 	}
-
-	private readonly _prototype: object;
 
 	/**
 	 * Install a registered transform, updating its chain method, source

@@ -1,4 +1,4 @@
-import { TextmodeSource } from 'textmode.js';
+import type { TextmodeSource } from 'textmode.js';
 import type { SynthSource } from '../core/SynthSource';
 
 /**

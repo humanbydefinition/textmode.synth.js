@@ -131,17 +131,6 @@ export class SynthSource {
 	}
 
 	/**
-	 * The runtime this source resolves transforms through.
-	 * Sources created by an isolated runtime keep that identity; sources from
-	 * the default runtime resolve the module-level active runtime.
-	 *
-	 * @ignore
-	 */
-	public get runtime(): SynthRuntime {
-		return this._runtime ?? getRuntime();
-	}
-
-	/**
 	 * Add a transform to the chain.
 	 * This method is called by dynamically injected transform methods.
 	 *
@@ -370,7 +359,7 @@ export class SynthSource {
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/charColor/sketch.js}
 	 */
-	charColor(source: SynthSource): this;
+	public charColor(source: SynthSource): this;
 	/**
 	 * Set the character foreground color using RGBA values.
 	 *
@@ -383,7 +372,13 @@ export class SynthSource {
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/charColor2/sketch.js}
 	 */
-	charColor(r: SynthParameterValue, g?: SynthParameterValue, b?: SynthParameterValue, a?: SynthParameterValue): this;
+	public charColor(
+		r: SynthParameterValue,
+		g?: SynthParameterValue,
+		b?: SynthParameterValue,
+		a?: SynthParameterValue
+	): this;
+
 	/**
 	 * Set the character foreground color using a grayscale value.
 	 *
@@ -392,7 +387,7 @@ export class SynthSource {
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/charColor3/sketch.js}
 	 */
-	charColor(gray: SynthParameterValue): this;
+	public charColor(gray: SynthParameterValue): this;
 	public charColor(
 		rOrSource: SynthParameterValue | SynthSource,
 		g?: SynthParameterValue,
@@ -433,7 +428,7 @@ export class SynthSource {
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/cellColor/sketch.js}
 	 */
-	cellColor(source: SynthSource): this;
+	public cellColor(source: SynthSource): this;
 	/**
 	 * Set the cell background color using RGBA values.
 	 *
@@ -446,7 +441,13 @@ export class SynthSource {
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/cellColor2/sketch.js}
 	 */
-	cellColor(r: SynthParameterValue, g?: SynthParameterValue, b?: SynthParameterValue, a?: SynthParameterValue): this;
+	public cellColor(
+		r: SynthParameterValue,
+		g?: SynthParameterValue,
+		b?: SynthParameterValue,
+		a?: SynthParameterValue
+	): this;
+
 	/**
 	 * Set the cell background color using a grayscale value.
 	 *
@@ -455,7 +456,7 @@ export class SynthSource {
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/cellColor3/sketch.js}
 	 */
-	cellColor(gray: SynthParameterValue): this;
+	public cellColor(gray: SynthParameterValue): this;
 	public cellColor(
 		rOrSource: SynthParameterValue | SynthSource,
 		g?: SynthParameterValue,
@@ -482,7 +483,7 @@ export class SynthSource {
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/paint/sketch.js}
 	 */
-	paint(source: SynthSource): this;
+	public paint(source: SynthSource): this;
 	/**
 	 * Set both character foreground and cell background color using RGBA values.
 	 *
@@ -495,7 +496,13 @@ export class SynthSource {
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/paint2/sketch.js}
 	 */
-	paint(r: SynthParameterValue, g?: SynthParameterValue, b?: SynthParameterValue, a?: SynthParameterValue): this;
+	public paint(
+		r: SynthParameterValue,
+		g?: SynthParameterValue,
+		b?: SynthParameterValue,
+		a?: SynthParameterValue
+	): this;
+
 	/**
 	 * Set both character foreground and cell background color using a grayscale value.
 	 *
@@ -504,7 +511,7 @@ export class SynthSource {
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/paint3/sketch.js}
 	 */
-	paint(gray: SynthParameterValue): this;
+	public paint(gray: SynthParameterValue): this;
 	public paint(
 		rOrSource: SynthParameterValue | SynthSource,
 		g?: SynthParameterValue,
@@ -559,6 +566,17 @@ export class SynthSource {
 			externalLayerRefs: clonedExternalLayerRefs,
 			textmodeSourceRefs: clonedTextmodeSourceRefs,
 		});
+	}
+
+	/**
+	 * The runtime this source resolves transforms through.
+	 * Sources created by an isolated runtime keep that identity; sources from
+	 * the default runtime resolve the module-level active runtime.
+	 *
+	 * @ignore
+	 */
+	public get runtime(): SynthRuntime {
+		return this._runtime ?? getRuntime();
 	}
 
 	/**

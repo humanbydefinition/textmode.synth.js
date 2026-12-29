@@ -24,7 +24,7 @@ import { TransformCodeGenerator } from './TransformCodeGenerator';
 import { ArgumentLowerer } from './ArgumentLowerer';
 import { generateFragmentShader, generateCharacterOutputCode } from './GLSLGenerator';
 import type { RegisteredTransform, NormalizedTransformInput } from '../transforms/TransformDefinition';
-import type { ExternalLayerReference } from '../core/index';
+import type { ExternalLayerReference } from '../core';
 import { COMBINE_TYPES, COORD_TYPES } from '../core/constants';
 
 /**

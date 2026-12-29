@@ -10,15 +10,14 @@
  * belongs to WebGL compilation.
  */
 
-import { TRANSFORM_TYPE_INFO } from '../core/types';
-import type { GLSLType, SynthTransformType } from '../core/types';
-import type {
-	NormalizedTransformDefinition,
-	NormalizedTransformInput,
-	TransformDefinition,
-	TransformInput,
+import { TRANSFORM_TYPE_INFO, type GLSLType, type SynthTransformType } from '../core/types';
+import {
+	GLSL_RESERVED_IDENTIFIERS,
+	type NormalizedTransformDefinition,
+	type NormalizedTransformInput,
+	type TransformDefinition,
+	type TransformInput,
 } from '../transforms/TransformDefinition';
-import { GLSL_RESERVED_IDENTIFIERS } from '../transforms/TransformDefinition';
 
 /**
  * Configurable limits that prevent accidental editor lockups from
@@ -48,7 +47,7 @@ export class TransformDefinitionError extends Error {
 	public readonly phase = 'definition' as const;
 	public readonly transformName: string;
 
-	public constructor(message: string, transformName: string) {
+	constructor(message: string, transformName: string) {
 		super(`[textmode.synth.js] Invalid transform definition "${transformName}": ${message}`);
 		this.name = 'TransformDefinitionError';
 		this.transformName = transformName;

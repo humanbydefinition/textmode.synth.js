@@ -5,9 +5,8 @@
  * synthesis transforms in a declarative way.
  */
 
-import type { GLSLType, SynthTransformType, TransformInput } from '../core/types';
+import { TRANSFORM_TYPE_INFO, type GLSLType, type SynthTransformType, type TransformInput } from '../core/types';
 export type { TransformInput };
-import { TRANSFORM_TYPE_INFO } from '../core/types';
 
 export const GLSL_RESERVED_IDENTIFIERS = new Set([
 	'abs',
