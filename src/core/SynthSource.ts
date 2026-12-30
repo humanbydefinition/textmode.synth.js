@@ -115,7 +115,7 @@ export class SynthSource {
 	/**
 	 * Create a new SynthSource.
 	 *
-	 * @param options Optional initialization options
+	 * @param options - Optional initialization options
 	 * @ignore
 	 */
 	constructor(options?: SynthSourceCreateOptions) {
@@ -300,7 +300,7 @@ export class SynthSource {
 	 * Map character indices to a specific character set.
 	 * This is the primary textmode-native way to define which characters to use.
 	 *
-	 * @param chars A string of characters to map indices to
+	 * @param chars - A string of characters to map indices to
 	 * @returns The SynthSource for chaining
 	 *
 	 * @category Output Channels
@@ -351,7 +351,7 @@ export class SynthSource {
 	/**
 	 * Set the character foreground color using a color source chain.
 	 *
-	 * @param source A SynthSource producing color values, or RGBA values
+	 * @param source - A SynthSource producing color values, or RGBA values
 	 * @returns The SynthSource for chaining
 	 *
 	 * @category Output Channels
@@ -403,7 +403,7 @@ export class SynthSource {
 	 * The number of characters is determined by `charMap()` if defined,
 	 * otherwise falls back to the total characters in the layer's font.
 	 *
-	 * @param source A synth source producing character indices
+	 * @param source - A synth source producing character indices
 	 * @returns The SynthSource for chaining
 	 *
 	 * @category Output Channels
@@ -420,7 +420,7 @@ export class SynthSource {
 	/**
 	 * Set the cell background colors using a color source chain.
 	 *
-	 * @param source A SynthSource producing color values, or RGBA values
+	 * @param source - A SynthSource producing color values, or RGBA values
 	 * @returns The SynthSource for chaining
 	 *
 	 * @category Output Channels
@@ -475,7 +475,7 @@ export class SynthSource {
 	 *
 	 * Otherwise useful for pixel art styles where both colors are the same, making the characters redundant.
 	 *
-	 * @param source A SynthSource producing color values
+	 * @param source - A SynthSource producing color values
 	 * @returns The SynthSource for chaining
 	 *
 	 * @category Output Channels

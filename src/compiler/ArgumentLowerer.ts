@@ -40,9 +40,9 @@ export class ArgumentLowerer {
 	/**
 	 * Lower a single argument against its declared input type.
 	 *
-	 * @param input The declared (normalized) input
-	 * @param value The user-provided value or the input default
-	 * @param prefix Uniform name prefix (stable across recompiles)
+	 * @param input - The declared (normalized) input
+	 * @param value - The user-provided value or the input default
+	 * @param prefix - Uniform name prefix (stable across recompiles)
 	 */
 	public process(input: NormalizedTransformInput, value: unknown, prefix: string): LoweredArgument {
 		if (input.type === 'float' || input.type === 'int') {

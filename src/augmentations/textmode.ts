@@ -18,7 +18,7 @@ declare module 'textmode.js' {
 		 * The synth will render procedurally generated characters and colors
 		 * directly to the layer's draw framebuffer before the draw callback runs.
 		 *
-		 * @param source A SynthSource chain or a factory function returning one
+		 * @param source - A SynthSource chain or a factory function returning one
 		 *
 		 * @example
 		 * {@includeCode ../../examples/TextmodeLayer/synth/sketch.js}
@@ -46,7 +46,7 @@ declare module 'textmode.js' {
 		 * allowing polyrhythmic compositions where different layers cycle at
 		 * different speeds.
 		 *
-		 * @param value BPM value (beats per minute) for this layer
+		 * @param value - BPM value (beats per minute) for this layer
 		 *
 		 * @example
 		 * {@includeCode ../../examples/TextmodeLayer/bpm/sketch.js}

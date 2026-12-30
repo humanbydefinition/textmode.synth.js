@@ -48,8 +48,8 @@ export class TransformBindings {
 	/**
 	 * Create the binding coordinator.
 	 *
-	 * @param prototype The prototype that receives chain methods.
-	 * @param createSource Factory for new SynthSource instances.
+	 * @param prototype - The prototype that receives chain methods.
+	 * @param createSource - Factory for new SynthSource instances.
 	 */
 	constructor(prototype: object, createSource: () => SynthSource) {
 		this._prototype = prototype;

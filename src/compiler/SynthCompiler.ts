@@ -30,7 +30,7 @@ import { COMBINE_TYPES, COORD_TYPES } from '../core/constants';
 /**
  * Compile a SynthSource chain into a complete MRT GLSL shader.
  *
- * @param source The SynthSource chain to compile
+ * @param source - The SynthSource chain to compile
  * @returns A compiled shader with fragment source and uniform definitions
  */
 export function compileSynthSource(source: SynthSource): CompiledSynthShader {
@@ -187,11 +187,11 @@ class SynthCompiler {
 	/**
 	 * Compile a transform chain.
 	 *
-	 * @param source The SynthSource chain to compile
-	 * @param prefix Variable name prefix for this chain
-	 * @param defaultColor Default color value for the chain (used if no color source)
-	 * @param initialCoordExpr Initial coordinate expression (default 'v_uv')
-	 * @param target Compilation target for feedback tracking
+	 * @param source - The SynthSource chain to compile
+	 * @param prefix - Variable name prefix for this chain
+	 * @param defaultColor - Default color value for the chain (used if no color source)
+	 * @param initialCoordExpr - Initial coordinate expression (default 'v_uv')
+	 * @param target - Compilation target for feedback tracking
 	 * @returns Variable names for coordinates, color, char, flags, and rotation
 	 */
 	private _compileChain(
