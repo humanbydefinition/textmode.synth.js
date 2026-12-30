@@ -70,7 +70,7 @@
 		"@textmode/docs": "^0.8.0",
 		"@textmode/lint": "^0.5.0",
 		"@textmode/release": "^0.4.3",
-		"@textmode/tsconfig": "^0.6.1",
+		"@textmode/tsconfig": "^0.6.2",
 		"@types/node": "^26.4.1",
 		"textmode.js": "^0.20.0-beta.1",
 		"typescript": "^6.0.3",
