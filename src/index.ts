@@ -120,7 +120,7 @@ export type { ExtensionOptions, ExtensionRegistration, SourceFunction } from './
 
 import type { TextmodePlugin } from 'textmode.js';
 
-// Installed on `window` only by an explicit `exposeSynthGlobals()` call.
+// These types cover classic UMD aliases and explicit exposeSynthGlobals() calls.
 declare global {
 	interface Window {
 		SynthPlugin?: TextmodePlugin;
@@ -144,12 +144,8 @@ declare global {
 	}
 }
 
-// Browser-global exposure is opt-in. Importing this package never writes to
-// `window`: ESM consumers use the named exports above, and UMD consumers use
-// the `TextmodeSynth` bundle namespace. Live-coding hosts that expect bare
-// globals (for example `noise(...)` without imports) call
-// {@link exposeSynthGlobals} explicitly and {@link restoreSynthGlobals} to
-// restore the host page's previous property descriptors.
+// The classic UMD build provides legacy aliases. Module consumers can opt in
+// to temporary browser globals with exposeSynthGlobals().
 import { GlobalExposureAdapter } from './runtime/GlobalExposureAdapter';
 
 const synthGlobalExposure = new GlobalExposureAdapter();

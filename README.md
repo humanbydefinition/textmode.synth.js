@@ -43,32 +43,34 @@ Use it to build and modify synthesis chains through live coding.
 Follow the [official installation guide](https://code.textmode.art/docs/installation) to install
 `textmode.synth.js` alongside `textmode.js` with npm or browser-ready UMD bundles.
 
-### Migrating script tags
+### Classic script tags
 
-Load the core UMD bundle first and the add-on second. Replace the former bare
-`SynthPlugin` global with the namespace export. Adjust these paths to your local bundles.
+Load the core UMD bundle first and the add-on second. Use `SynthPlugin` directly in
+your plugins list. Adjust these paths to your local bundles.
 
 ```html
 <script src="./textmode.umd.js"></script>
 <script src="./textmode.synth.umd.js"></script>
 <script>
-  const t = textmode.create({ plugins: [TextmodeSynth.SynthPlugin] });
+  const t = textmode.create({ plugins: [SynthPlugin] });
   t.draw(() => t.print('A', 0, 0));
 </script>
 ```
 
-For ES modules, keep using `import { SynthPlugin } from 'textmode.synth.js'`.
+If the page already defines `SynthPlugin`, use `TextmodeSynth.SynthPlugin`.
+For ES modules, use `import { SynthPlugin } from 'textmode.synth.js'`.
 
 Custom sources registered with `setFunction` own their chain methods and any globals they expose.
 Call the registration's `dispose()` to release them. Disposing an older registration preserves
 newer replacements. A failed batch restores both the prototype and the page.
 
-### Browser globals are opt-in
+### Browser globals for synth sketches
 
-Importing this package never writes to `window`. ESM consumers use the named imports
-(`noise`, `osc`, `SynthPlugin`, ...); UMD consumers use the `TextmodeSynth` bundle
-namespace. Live-coding hosts that evaluate sketches expecting bare globals such as
-`noise(...)` must opt in explicitly:
+The classic UMD script exposes the existing synth globals, including `noise` and `osc`,
+when those names are free. Use the `TextmodeSynth` namespace if a name is taken.
+
+With ES modules, use named imports or call `exposeSynthGlobals()` explicitly when a
+live-coding host needs temporary globals for evaluated sketches.
 
 ```ts
 import { exposeSynthGlobals } from 'textmode.synth.js';
@@ -84,8 +86,7 @@ example `window.noise = 123`) keeps its exact property descriptor after restorat
 Each returned function owns one exposure and is safe to call more than once. If hosts
 overlap, restore each handle in stack order. Restoring an outer handle first marks it
 for removal after the inner handles restore. `restoreSynthGlobals()` restores every
-active exposure and makes all returned handles no-ops. This replaces the previous
-behavior where importing the package unconditionally overwrote those globals.
+active exposure and makes all returned handles no-ops.
 
 ## Next steps
 
