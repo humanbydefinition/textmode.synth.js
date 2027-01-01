@@ -30,8 +30,9 @@ export interface SynthSourceCreateOptions {
 /**
  * Build a reusable synthesis chain from procedural sources and transforms.
  *
- * Each method records a transform in the chain; the chain compiles to a GLSL
- * shader and can be applied to a layer with `layer.synth()` or `t.synth()`.
+ * Chainable methods update the current source and return it. Call {@link SynthSource.clone}
+ * before adding transforms to create a variation that leaves the original source intact.
+ * Apply the chain with `layer.synth()` or `t.synth()` to compile it into a GLSL shader.
  *
  * @category Core workflow
  *
