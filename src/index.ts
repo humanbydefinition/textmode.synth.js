@@ -7,15 +7,29 @@
  * ## Sketch workflow
  *
  * 1. Add {@link SynthPlugin} to the sketch's plugins.
- * 2. Start a chain with a source generator such as {@link noise} or {@link osc}.
+ * 2. Start a {@link SynthSource} with a generator such as {@link noise} or {@link osc}.
  * 3. Shape it with coordinate, color, combination, and modulation transforms.
  * 4. Route the result to character, foreground-color, and cell-color channels
  *    with {@link char}, {@link charColor}, {@link cellColor}, and {@link paint}.
- * 5. Apply the completed chain with `t.synth(source)`.
+ * 5. Apply the completed chain with `t.synth(source)`, which attaches it to the
+ *    base layer, or with `layer.synth(source)` for another managed layer. The
+ *    chain renders to that layer's draw framebuffer before the layer's draw
+ *    callback runs.
  *
  * Use {@link src} for feedback, layer, image, or video sampling. Parameters
  * accept values, callbacks that receive {@link SynthContext}, or modulated
  * arrays for time-based motion.
+ *
+ * ## Browser globals
+ *
+ * ES module imports leave browser globals unchanged. Loading the UMD bundle
+ * as a classic browser script exposes `TextmodeSynth` and provides aliases
+ * such as `SynthPlugin`, `noise` and `osc` when those names are free.
+ * Installing {@link SynthPlugin} adds methods to the sketch and its layers.
+ *
+ * Live-coding hosts can call {@link exposeSynthGlobals} to install temporary
+ * browser globals. Call the returned cleanup function to undo that exposure,
+ * or {@link restoreSynthGlobals} to undo all active exposures.
  *
  * ## Origins
  *
@@ -46,26 +60,26 @@
  * });
  * ```
  *
- * @categoryDescription Workflow
- * The plugin that enables synthesis on textmode.js layers.
+ * @categoryDescription Core workflow
+ * Install the plugin and build a chain that renders to a layer.
  *
- * @categoryDescription Synthesis Chains
- * The chainable source object that records transforms for shader compilation.
+ * @categoryDescription Sources & sampling
+ * Start with a pattern, a solid color or a sampled input.
  *
- * @categoryDescription Extensibility
- * Register custom transform and source definitions with setFunction.
+ * @categoryDescription Output channels
+ * Set the character, foreground color or cell background from a source.
  *
- * @categoryDescription Sources & Sampling
- * Functions that start a chain from procedural patterns, feedback, layers, or media.
+ * @categoryDescription Parameter modulation
+ * Animate parameters with callbacks, arrays and easing functions.
  *
- * @categoryDescription Output Channels
- * Functions that route synthesized values to characters, foreground colors, and cell colors.
+ * @categoryDescription Custom transforms
+ * Define inputs, register a transform and manage its lifetime.
  *
- * @categoryDescription Parameter Modulation
- * Values, callbacks, context, easing, and arrays for time-varying synth parameters.
+ * @categoryDescription Global helpers
+ * Expose functions temporarily and restore the previous globals.
  *
- * @categoryDescription Live-Coding Errors
- * Hooks for reporting invalid or failed dynamic parameter evaluation without stopping rendering.
+ * @categoryDescription Live coding errors
+ * Handle errors from dynamic parameter evaluation.
  *
  * @showCategories
  */
@@ -172,15 +186,17 @@ const SYNTH_GLOBALS: readonly (readonly [string, unknown])[] = [
 ];
 
 /**
- * Install synth entry points as browser globals for live-coding hosts.
+ * Explicitly expose synth entry points as temporary browser globals for live-coding hosts.
  *
- * Records the previous descriptor of every name it replaces; call
- * {@link restoreSynthGlobals} (or the returned function) to restore the host
- * page's original values. Each returned function is idempotent. Overlapping
- * handles unwind in stack order; restoring an outer handle first marks it for
- * removal after inner handles restore. Calling {@link restoreSynthGlobals}
- * restores every active handle, and their returned functions then do nothing.
- * Safe to call when no `window` exists (Node.js): exposure is skipped entirely.
+ * This is separate from {@link SynthPlugin}, which installs instance methods on a
+ * sketch without modifying browser globals. Each call records the previous
+ * descriptor of every name it replaces; call {@link restoreSynthGlobals} (or the
+ * returned function) to restore the host page's original values. Each returned
+ * function is idempotent. Overlapping handles unwind in stack order; restoring
+ * an outer handle first marks it for removal after inner handles restore.
+ * Calling {@link restoreSynthGlobals} restores every active handle, and their
+ * returned functions then do nothing. Safe to call when no `window` exists
+ * (Node.js): exposure is skipped entirely.
  *
  * @returns Idempotent restore function that undoes this exposure.
  *
@@ -192,6 +208,8 @@ const SYNTH_GLOBALS: readonly (readonly [string, unknown])[] = [
  * // Bare globals such as `noise` and `osc` are now available to evaluated sketches.
  * restore();
  * ```
+ *
+ * @category Global helpers
  */
 export function exposeSynthGlobals(): () => void {
 	return synthGlobalExposure.exposeMany(SYNTH_GLOBALS);
@@ -210,6 +228,8 @@ export function exposeSynthGlobals(): () => void {
  * exposeSynthGlobals();
  * restoreSynthGlobals();
  * ```
+ *
+ * @category Global helpers
  */
 export function restoreSynthGlobals(): void {
 	synthGlobalExposure.restoreAll();

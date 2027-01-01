@@ -5,16 +5,16 @@
 import type { SynthSource } from '../core/SynthSource';
 
 /**
- * A standalone function that starts a source chain.
+ * Standalone source function returned for a registered `src`-type transform.
  *
- * @category Extensibility
+ * @category Custom transforms
  */
 export type SourceFunction = (...args: unknown[]) => SynthSource;
 
 /**
- * Options controlling a single or batch registration.
+ * Options controlling conflict handling and global exposure for `setFunction()` registration.
  *
- * @category Extensibility
+ * @category Custom transforms
  */
 export interface ExtensionOptions {
 	/**
@@ -29,13 +29,13 @@ export interface ExtensionOptions {
 }
 
 /**
- * Handle returned by a successful registration.
+ * Registration handle for a successful `setFunction()` call.
  *
  * `dispose()` restores the previous binding (method, source function, and
  * global property) and is idempotent. Disposing an older shadowed handle does
  * not remove a newer registration.
  *
- * @category Extensibility
+ * @category Custom transforms
  */
 export interface ExtensionRegistration {
 	/**

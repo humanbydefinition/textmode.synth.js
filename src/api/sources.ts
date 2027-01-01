@@ -37,7 +37,7 @@ function sourceFunction(name: string): SourceFunction {
  * @example
  * {@includeCode ../../examples/Composition/cellColor/cellColor/sketch.js}
  *
- * @category Output Channels
+ * @category Output channels
  */
 export function cellColor(source: SynthSource): SynthSource;
 /**
@@ -52,7 +52,7 @@ export function cellColor(source: SynthSource): SynthSource;
  * @example
  * {@includeCode ../../examples/Composition/cellColor/cellColor2/sketch.js}
  *
- * @category Output Channels
+ * @category Output channels
  */
 export function cellColor(
 	r: SynthParameterValue,
@@ -69,7 +69,7 @@ export function cellColor(
  * @example
  * {@includeCode ../../examples/Composition/cellColor/cellColor3/sketch.js}
  *
- * @category Output Channels
+ * @category Output channels
  */
 export function cellColor(gray: SynthParameterValue): SynthSource;
 
@@ -94,7 +94,7 @@ export function cellColor(
  * @example
  * {@includeCode ../../examples/Composition/char/char/sketch.js}
  *
- * @category Output Channels
+ * @category Output channels
  */
 export const char = (source: SynthSource): SynthSource => {
 	return new SynthSource({ charSource: source });
@@ -115,7 +115,7 @@ export const char = (source: SynthSource): SynthSource => {
  * @example
  * {@includeCode ../../examples/Composition/charColor/charColor/sketch.js}
  *
- * @category Output Channels
+ * @category Output channels
  */
 export function charColor(source: SynthSource): SynthSource;
 /**
@@ -130,7 +130,7 @@ export function charColor(source: SynthSource): SynthSource;
  * @example
  * {@includeCode ../../examples/Composition/charColor/charColor2/sketch.js}
  *
- * @category Output Channels
+ * @category Output channels
  */
 export function charColor(
 	r: SynthParameterValue,
@@ -147,7 +147,7 @@ export function charColor(
  * @example
  * {@includeCode ../../examples/Composition/charColor/charColor3/sketch.js}
  *
- * @category Output Channels
+ * @category Output channels
  */
 export function charColor(gray: SynthParameterValue): SynthSource;
 
@@ -168,7 +168,7 @@ export function charColor(
  * @example
  * {@includeCode ../../examples/SynthSource/gradient/sketch.js}
  *
- * @category Sources & Sampling
+ * @category Sources & sampling
  */
 export function gradient(speed?: number | number[] | ((ctx: SynthContext) => number)): SynthSource {
 	return sourceFunction('gradient')(speed ?? null);
@@ -183,7 +183,7 @@ export function gradient(speed?: number | number[] | ((ctx: SynthContext) => num
  * @example
  * {@includeCode ../../examples/SynthSource/noise/sketch.js}
  *
- * @category Sources & Sampling
+ * @category Sources & sampling
  */
 export function noise(
 	scale?: number | number[] | ((ctx: SynthContext) => number),
@@ -203,7 +203,7 @@ export function noise(
  * @example
  * {@includeCode ../../examples/SynthSource/plasma/sketch.js}
  *
- * @category Sources & Sampling
+ * @category Sources & sampling
  */
 export function plasma(
 	scale?: number | number[] | ((ctx: SynthContext) => number),
@@ -227,7 +227,7 @@ export function plasma(
  * @example
  * {@includeCode ../../examples/SynthSource/moire/sketch.js}
  *
- * @category Sources & Sampling
+ * @category Sources & sampling
  */
 export function moire(
 	freqA?: number | number[] | ((ctx: SynthContext) => number),
@@ -257,7 +257,7 @@ export function moire(
  * @example
  * {@includeCode ../../examples/SynthSource/osc/sketch.js}
  *
- * @category Sources & Sampling
+ * @category Sources & sampling
  */
 export function osc(
 	frequency?: number | number[] | ((ctx: SynthContext) => number),
@@ -281,7 +281,7 @@ export function osc(
  * @example
  * {@includeCode ../../examples/Composition/paint/paint/sketch.js}
  *
- * @category Output Channels
+ * @category Output channels
  */
 export function paint(source: SynthSource): SynthSource;
 /**
@@ -296,7 +296,7 @@ export function paint(source: SynthSource): SynthSource;
  * @example
  * {@includeCode ../../examples/Composition/paint/paint2/sketch.js}
  *
- * @category Output Channels
+ * @category Output channels
  */
 export function paint(
 	r: SynthParameterValue,
@@ -313,7 +313,7 @@ export function paint(
  * @example
  * {@includeCode ../../examples/Composition/paint/paint3/sketch.js}
  *
- * @category Output Channels
+ * @category Output channels
  */
 export function paint(gray: SynthParameterValue): SynthSource;
 
@@ -340,7 +340,7 @@ export function paint(
  * @example
  * {@includeCode ../../examples/SynthSource/shape/sketch.js}
  *
- * @category Sources & Sampling
+ * @category Sources & sampling
  */
 export function shape(
 	sides?: number | number[] | ((ctx: SynthContext) => number),
@@ -358,7 +358,7 @@ export function shape(
  * @example
  * {@includeCode ../../examples/SynthSource/solid/sketch.js}
  *
- * @category Sources & Sampling
+ * @category Sources & sampling
  */
 export function solid(gray: SynthParameterValue): SynthSource;
 
@@ -373,7 +373,7 @@ export function solid(gray: SynthParameterValue): SynthSource;
  * @example
  * {@includeCode ../../examples/SynthSource/solid2/sketch.js}
  *
- * @category Sources & Sampling
+ * @category Sources & sampling
  */
 export function solid(
 	r?: SynthParameterValue,
@@ -427,7 +427,7 @@ export function solid(
  * @example
  * {@includeCode ../../examples/SynthSource/src/sketch.js}
  *
- * @category Sources & Sampling
+ * @category Sources & sampling
  */
 export const src = (
 	source?: TextmodeLayer | TextmodeSource | (() => TextmodeSource | TextmodeLayer | undefined)
@@ -504,7 +504,7 @@ function isTextmodeLayerObject(source: unknown): source is TextmodeLayer {
  * @example
  * {@includeCode ../../examples/SynthSource/voronoi/sketch.js}
  *
- * @category Sources & Sampling
+ * @category Sources & sampling
  */
 export function voronoi(
 	scale?: number | number[] | ((ctx: SynthContext) => number),

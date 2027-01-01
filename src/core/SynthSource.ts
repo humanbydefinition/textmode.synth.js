@@ -28,37 +28,39 @@ export interface SynthSourceCreateOptions {
 }
 
 /**
- * A chainable synthesis source that accumulates transforms to be compiled into a shader.
+ * Build a reusable synthesis chain from procedural sources and transforms.
  *
- * This is the core class that enables hydra-like method chaining for
- * generating procedural textmode visuals. Each method call adds a
- * transform to the chain, which is later compiled into a GLSL shader.
+ * Each method records a transform in the chain; the chain compiles to a GLSL
+ * shader and can be applied to a layer with `layer.synth()` or `t.synth()`.
  *
- * @category Synthesis Chains
+ * @category Core workflow
  *
- * @categoryDescription Sources & Sampling
- * Methods that begin a chain from procedural patterns, feedback, or a sampled source.
+ * @categoryDescription Sources & sampling
+ * Generate a pattern or sample an input within a chain.
  *
- * @categoryDescription Coordinate transforms
- * Methods that reshape the sampling coordinates before a source is evaluated.
+ * @categoryDescription Position & repetition
+ * Move, resize, rotate or tile the pattern.
  *
- * @categoryDescription Color transforms
- * Methods that adjust, extract, or remap the colors produced by a source.
+ * @categoryDescription Coordinate effects
+ * Reshape the sampling grid or apply symmetry.
+ *
+ * @categoryDescription Color channels
+ * Select or adjust channels and shift the color palette.
+ *
+ * @categoryDescription Tone & thresholds
+ * Control brightness, value ranges and cutoffs.
  *
  * @categoryDescription Combining sources
- * Methods that blend, mask, or layer one synth source with another.
+ * Blend, mask or combine the values of two sources.
  *
  * @categoryDescription Coordinate modulation
- * Methods that use one source to distort another source's coordinates.
+ * Use another source to vary how coordinates are sampled.
  *
- * @categoryDescription Output Channels
- * Methods that choose characters and route values to character and cell colors.
+ * @categoryDescription Output channels
+ * Map the chain to glyphs and foreground or background colors.
  *
  * @categoryDescription Chain utilities
- * Methods for reusing or copying an existing synthesis chain.
- *
- * @categoryDescription Determinism
- * Methods that make noise-based source chains reproducible.
+ * Copy a chain, apply a named transform or set a reproducible seed.
  *
  * @showCategories
  *
@@ -209,12 +211,12 @@ export class SynthSource {
 	 * @param args - Arguments resolved against the declared inputs
 	 * @returns The SynthSource for chaining
 	 *
-	 * @category Chain utilities
-	 *
 	 * @example
 	 * ```js
 	 * source.transform('duotone', [0.02, 0.04, 0.12], [1, 0.4, 0.1]);
 	 * ```
+	 *
+	 * @category Chain utilities
 	 */
 	public transform(name: string, ...args: SynthParameterValue[]): this {
 		return this.addTransform(name, args);
@@ -303,10 +305,10 @@ export class SynthSource {
 	 * @param chars - A string of characters to map indices to
 	 * @returns The SynthSource for chaining
 	 *
-	 * @category Output Channels
-	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/charMap/sketch.js}
+	 *
+	 * @category Output channels
 	 */
 	public charMap(chars: string): this {
 		if (chars.length === 0) {
@@ -354,10 +356,10 @@ export class SynthSource {
 	 * @param source - A SynthSource producing color values, or RGBA values
 	 * @returns The SynthSource for chaining
 	 *
-	 * @category Output Channels
-	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/charColor/sketch.js}
+	 *
+	 * @category Output channels
 	 */
 	public charColor(source: SynthSource): this;
 	/**
@@ -371,6 +373,8 @@ export class SynthSource {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/charColor2/sketch.js}
+	 *
+	 * @category Output channels
 	 */
 	public charColor(
 		r: SynthParameterValue,
@@ -386,6 +390,8 @@ export class SynthSource {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/charColor3/sketch.js}
+	 *
+	 * @category Output channels
 	 */
 	public charColor(gray: SynthParameterValue): this;
 	public charColor(
@@ -406,10 +412,10 @@ export class SynthSource {
 	 * @param source - A synth source producing character indices
 	 * @returns The SynthSource for chaining
 	 *
-	 * @category Output Channels
-	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/char/sketch.js}
+	 *
+	 * @category Output channels
 	 */
 	public char(source: SynthSource): this {
 		this._assertSameRuntime(source);
@@ -423,10 +429,10 @@ export class SynthSource {
 	 * @param source - A SynthSource producing color values, or RGBA values
 	 * @returns The SynthSource for chaining
 	 *
-	 * @category Output Channels
-	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/cellColor/sketch.js}
+	 *
+	 * @category Output channels
 	 */
 	public cellColor(source: SynthSource): this;
 	/**
@@ -440,6 +446,8 @@ export class SynthSource {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/cellColor2/sketch.js}
+	 *
+	 * @category Output channels
 	 */
 	public cellColor(
 		r: SynthParameterValue,
@@ -455,6 +463,8 @@ export class SynthSource {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/cellColor3/sketch.js}
+	 *
+	 * @category Output channels
 	 */
 	public cellColor(gray: SynthParameterValue): this;
 	public cellColor(
@@ -478,10 +488,10 @@ export class SynthSource {
 	 * @param source - A SynthSource producing color values
 	 * @returns The SynthSource for chaining
 	 *
-	 * @category Output Channels
-	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/paint/sketch.js}
+	 *
+	 * @category Output channels
 	 */
 	public paint(source: SynthSource): this;
 	/**
@@ -495,6 +505,8 @@ export class SynthSource {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/paint2/sketch.js}
+	 *
+	 * @category Output channels
 	 */
 	public paint(
 		r: SynthParameterValue,
@@ -510,6 +522,8 @@ export class SynthSource {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/paint3/sketch.js}
+	 *
+	 * @category Output channels
 	 */
 	public paint(gray: SynthParameterValue): this;
 	public paint(
@@ -531,10 +545,10 @@ export class SynthSource {
 	 *
 	 * @returns A new SynthSource with the same transform chain
 	 *
-	 * @category Chain utilities
-	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/clone/sketch.js}
+	 *
+	 * @category Chain utilities
 	 */
 	public clone(): SynthSource {
 		// Clone nested sources

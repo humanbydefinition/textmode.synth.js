@@ -54,9 +54,9 @@ export const GLSL_RESERVED_IDENTIFIERS = new Set([
 ]);
 
 /**
- * Definition of a synthesis transform function.
+ * Declarative definition of a custom synthesis transform registered with {@link setFunction}.
  *
- * @category Extensibility
+ * @category Custom transforms
  */
 export interface TransformDefinition {
 	/**

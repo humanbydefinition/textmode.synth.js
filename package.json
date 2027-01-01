@@ -67,7 +67,7 @@
 	},
 	"devDependencies": {
 		"@textmode/build": "^0.5.0",
-		"@textmode/docs": "^0.8.0",
+		"@textmode/docs": "^0.9.0",
 		"@textmode/lint": "^0.5.0",
 		"@textmode/release": "^0.4.3",
 		"@textmode/tsconfig": "^0.6.2",

@@ -346,10 +346,11 @@ declare module '../../core/SynthSource' {
 		 *
 		 * @param angle - Rotation angle in radians (default: 10.0)
 		 * @param speed - Rotation speed multiplier (default: 0.0)
-		 * @category Coordinate transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/rotate/sketch.js}
+		 *
+		 * @category Position & repetition
 		 */
 		rotate(angle?: SynthParameterValue, speed?: SynthParameterValue): this;
 
@@ -361,10 +362,11 @@ declare module '../../core/SynthSource' {
 		 * @param yMult - Y axis multiplier (default: 1.0)
 		 * @param offsetX - X offset (default: 0.5)
 		 * @param offsetY - Y offset (default: 0.5)
-		 * @category Coordinate transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/scale/sketch.js}
+		 *
+		 * @category Position & repetition
 		 */
 		scale(
 			amount?: SynthParameterValue,
@@ -381,10 +383,11 @@ declare module '../../core/SynthSource' {
 		 * @param scrollY - Y scroll amount (default: 0.5)
 		 * @param speedX - X scroll speed (default: 0.0)
 		 * @param speedY - Y scroll speed (default: 0.0)
-		 * @category Coordinate transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/scroll/sketch.js}
+		 *
+		 * @category Position & repetition
 		 */
 		scroll(
 			scrollX?: SynthParameterValue,
@@ -398,10 +401,11 @@ declare module '../../core/SynthSource' {
 		 *
 		 * @param scrollX - X scroll amount (default: 0.5)
 		 * @param speed - Scroll speed (default: 0.0)
-		 * @category Coordinate transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/scrollX/sketch.js}
+		 *
+		 * @category Position & repetition
 		 */
 		scrollX(scrollX?: SynthParameterValue, speed?: SynthParameterValue): this;
 
@@ -410,10 +414,11 @@ declare module '../../core/SynthSource' {
 		 *
 		 * @param scrollY - Y scroll amount (default: 0.5)
 		 * @param speed - Scroll speed (default: 0.0)
-		 * @category Coordinate transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/scrollY/sketch.js}
+		 *
+		 * @category Position & repetition
 		 */
 		scrollY(scrollY?: SynthParameterValue, speed?: SynthParameterValue): this;
 
@@ -422,10 +427,11 @@ declare module '../../core/SynthSource' {
 		 *
 		 * @param pixelX - Pixel size in X (default: 20.0)
 		 * @param pixelY - Pixel size in Y (default: 20.0)
-		 * @category Coordinate transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/pixelate/sketch.js}
+		 *
+		 * @category Coordinate effects
 		 */
 		pixelate(pixelX?: SynthParameterValue, pixelY?: SynthParameterValue): this;
 
@@ -436,10 +442,11 @@ declare module '../../core/SynthSource' {
 		 * @param repeatY - Number of Y repetitions (default: 3.0)
 		 * @param offsetX - X offset between repetitions (default: 0.0)
 		 * @param offsetY - Y offset between repetitions (default: 0.0)
-		 * @category Coordinate transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/repeat/sketch.js}
+		 *
+		 * @category Position & repetition
 		 */
 		repeat(
 			repeatX?: SynthParameterValue,
@@ -453,10 +460,11 @@ declare module '../../core/SynthSource' {
 		 *
 		 * @param reps - Number of repetitions (default: 3.0)
 		 * @param offset - Offset between repetitions (default: 0.0)
-		 * @category Coordinate transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/repeatX/sketch.js}
+		 *
+		 * @category Position & repetition
 		 */
 		repeatX(reps?: SynthParameterValue, offset?: SynthParameterValue): this;
 
@@ -465,10 +473,11 @@ declare module '../../core/SynthSource' {
 		 *
 		 * @param reps - Number of repetitions (default: 3.0)
 		 * @param offset - Offset between repetitions (default: 0.0)
-		 * @category Coordinate transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/repeatY/sketch.js}
+		 *
+		 * @category Position & repetition
 		 */
 		repeatY(reps?: SynthParameterValue, offset?: SynthParameterValue): this;
 
@@ -476,10 +485,11 @@ declare module '../../core/SynthSource' {
 		 * Apply kaleidoscope effect.
 		 *
 		 * @param nSides - Number of kaleidoscope sides (default: 4.0)
-		 * @category Coordinate transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/kaleid/sketch.js}
+		 *
+		 * @category Coordinate effects
 		 */
 		kaleid(nSides?: SynthParameterValue): this;
 
@@ -488,10 +498,11 @@ declare module '../../core/SynthSource' {
 		 *
 		 * @param angle - Angle offset in radians (default: 0.0)
 		 * @param radius - Radius multiplier (default: 1.0)
-		 * @category Coordinate transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/polar/sketch.js}
+		 *
+		 * @category Coordinate effects
 		 */
 		polar(angle?: SynthParameterValue, radius?: SynthParameterValue): this;
 
@@ -502,10 +513,11 @@ declare module '../../core/SynthSource' {
 		 * @param radius - Effect radius (default: 0.5)
 		 * @param centerX - Center X (default: 0.5)
 		 * @param centerY - Center Y (default: 0.5)
-		 * @category Coordinate transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/twirl/sketch.js}
+		 *
+		 * @category Coordinate effects
 		 */
 		twirl(
 			amount?: SynthParameterValue,
@@ -520,10 +532,11 @@ declare module '../../core/SynthSource' {
 		 * @param amount - Swirl strength (default: 4.0)
 		 * @param centerX - Center X (default: 0.5)
 		 * @param centerY - Center Y (default: 0.5)
-		 * @category Coordinate transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/swirl/sketch.js}
+		 *
+		 * @category Coordinate effects
 		 */
 		swirl(amount?: SynthParameterValue, centerX?: SynthParameterValue, centerY?: SynthParameterValue): this;
 
@@ -532,10 +545,11 @@ declare module '../../core/SynthSource' {
 		 *
 		 * @param mirrorX - Mirror X (0-1, default: 1.0)
 		 * @param mirrorY - Mirror Y (0-1, default: 1.0)
-		 * @category Coordinate transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/mirror/sketch.js}
+		 *
+		 * @category Coordinate effects
 		 */
 		mirror(mirrorX?: SynthParameterValue, mirrorY?: SynthParameterValue): this;
 
@@ -546,10 +560,11 @@ declare module '../../core/SynthSource' {
 		 * @param y - Y shear amount (default: 0.0)
 		 * @param centerX - Center X (default: 0.5)
 		 * @param centerY - Center Y (default: 0.5)
-		 * @category Coordinate transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/shear/sketch.js}
+		 *
+		 * @category Position & repetition
 		 */
 		shear(
 			x?: SynthParameterValue,
@@ -564,10 +579,11 @@ declare module '../../core/SynthSource' {
 		 * @param amount - Distortion amount (default: 0.5)
 		 * @param centerX - Center X (default: 0.5)
 		 * @param centerY - Center Y (default: 0.5)
-		 * @category Coordinate transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/barrel/sketch.js}
+		 *
+		 * @category Coordinate effects
 		 */
 		barrel(amount?: SynthParameterValue, centerX?: SynthParameterValue, centerY?: SynthParameterValue): this;
 
@@ -577,10 +593,11 @@ declare module '../../core/SynthSource' {
 		 * @param amount - Distortion amount (default: 0.5)
 		 * @param centerX - Center X (default: 0.5)
 		 * @param centerY - Center Y (default: 0.5)
-		 * @category Coordinate transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/pinch/sketch.js}
+		 *
+		 * @category Coordinate effects
 		 */
 		pinch(amount?: SynthParameterValue, centerX?: SynthParameterValue, centerY?: SynthParameterValue): this;
 
@@ -590,10 +607,11 @@ declare module '../../core/SynthSource' {
 		 * @param amount - Distortion amount (default: 1.0)
 		 * @param centerX - Center X (default: 0.5)
 		 * @param centerY - Center Y (default: 0.5)
-		 * @category Coordinate transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/fisheye/sketch.js}
+		 *
+		 * @category Coordinate effects
 		 */
 		fisheye(amount?: SynthParameterValue, centerX?: SynthParameterValue, centerY?: SynthParameterValue): this;
 	}

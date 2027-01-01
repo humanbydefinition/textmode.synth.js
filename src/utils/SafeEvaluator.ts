@@ -9,10 +9,11 @@
 import type { SynthContext } from '../core/types';
 
 /**
- * Callback signature for dynamic parameter evaluation errors.
+ * Callback invoked when dynamic parameter evaluation throws or returns an invalid value.
+ *
  * Live coding environments can use this to display errors without interrupting rendering.
  *
- * @category Live-Coding Errors
+ * @category Live coding errors
  */
 export type DynamicErrorCallback = (error: unknown, uniformName: string) => void;
 
@@ -22,12 +23,15 @@ export type DynamicErrorCallback = (error: unknown, uniformName: string) => void
 let globalErrorCallback: DynamicErrorCallback | null = null;
 
 /**
- * Set a global error callback for dynamic parameter evaluation errors.
+ * Set a global callback for dynamic parameter evaluation errors.
  *
- * Provides a centralized way for live coding environments to receive
- * notifications whenever a dynamic parameter fails to evaluate.
+ * Provides a central way for live coding environments to receive notifications
+ * whenever a dynamic parameter callback throws or returns an invalid value.
+ * Pass `null` to clear the global callback.
  *
- * @category Live-Coding Errors
+ * @param callback - Error callback, or `null` to clear it.
+ *
+ * @category Live coding errors
  *
  * @example
  * ```javascript

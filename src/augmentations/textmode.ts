@@ -13,10 +13,12 @@ import type {} from 'textmode.js/addon';
 declare module 'textmode.js' {
 	interface TextmodeLayer {
 		/**
-		 * Set a synth source for this layer.
+		 * Set a synth source on this layer.
 		 *
-		 * The synth will render procedurally generated characters and colors
-		 * directly to the layer's draw framebuffer before the draw callback runs.
+		 * The layer renders procedurally generated characters and colors into its
+		 * draw framebuffer before its draw callback runs, replacing any previous
+		 * synth source. Pass a {@link SynthSource} chain or a factory function that
+		 * returns one.
 		 *
 		 * @param source - A SynthSource chain or a factory function returning one
 		 *
@@ -26,13 +28,12 @@ declare module 'textmode.js' {
 		synth(source: SynthSource | (() => SynthSource)): void;
 
 		/**
-		 * Clear the synth from this layer.
+		 * Remove the synth source from this layer.
 		 *
-		 * This disposes all synth-related resources including the compiled shader
-		 * and any ping-pong framebuffers used for feedback effects. After calling
-		 * this method, the layer will no longer render synth content.
-		 *
-		 * Use this to reset a layer's synth state without removing the layer itself.
+		 * Disposes the compiled shader, any ping-pong framebuffers used for
+		 * feedback effects, and the layer's synth state. After calling this method,
+		 * the layer no longer renders synth content and continues drawing normally.
+		 * Calling it on a layer without a synth is a no-op.
 		 *
 		 * @example
 		 * {@includeCode ../../examples/TextmodeLayer/clearSynth/sketch.js}
@@ -40,11 +41,11 @@ declare module 'textmode.js' {
 		clearSynth(): void;
 
 		/**
-		 * Set layer-specific BPM override for array modulation timing.
+		 * Override the global BPM for array modulation on this layer.
 		 *
-		 * This overrides the global BPM set by `t.bpm()` for this specific layer,
-		 * allowing polyrhythmic compositions where different layers cycle at
-		 * different speeds.
+		 * Layer tempo overrides the sketch tempo set by `t.bpm()` for modulated
+		 * arrays evaluated on this layer, enabling polyrhythmic compositions where
+		 * layers cycle at different speeds. Other layers keep the global tempo.
 		 *
 		 * @param value - BPM value (beats per minute) for this layer
 		 *
@@ -58,11 +59,11 @@ declare module 'textmode.js' {
 declare module 'textmode.js/addon' {
 	interface TextmodifierExtensions {
 		/**
-		 * Convenience shortcut to apply a synth source to the base layer.
+		 * Apply a synth source to the base layer.
 		 *
-		 * Equivalent to `t.synth(source)`. Provided as a comfort
-		 * method for the common case of synthesizing directly on the base layer
-		 * without needing to access the layer manager explicitly.
+		 * This is equivalent to calling `t.layers.base.synth(source)`; the chain
+		 * renders into the base layer's draw framebuffer before its draw callback
+		 * runs. Use `t.layers.base.clearSynth()` to remove it.
 		 *
 		 * @param source - A {@link SynthSource} chain or a factory function returning one
 		 *
@@ -72,14 +73,12 @@ declare module 'textmode.js/addon' {
 		synth(source: SynthSource | (() => SynthSource)): void;
 
 		/**
-		 * Set the global BPM (Beats Per Minute) for array modulation timing.
+		 * Set the global BPM for array modulation across this sketch.
 		 *
-		 * This sets the master tempo for all layers. Individual layers can override
-		 * this with `layer.bpm(value)` for polyrhythmic compositions.
-		 *
-		 * In live coding, BPM controls how fast arrays cycle through their values.
-		 * By default, BPM is 60, meaning arrays advance 1 element per second.
-		 * At BPM 120, they advance 2 elements per second.
+		 * This sets the master tempo for all layers on the sketch. Modulated arrays
+		 * advance faster at higher BPM values: at 60 BPM they advance 1 element per
+		 * second, and at 120 BPM they advance 2 elements per second. Each layer can
+		 * override this tempo with `layer.bpm(value)`.
 		 *
 		 * @param value - BPM value (beats per minute)
 		 * @returns The BPM value that was set (for chaining)
@@ -90,13 +89,13 @@ declare module 'textmode.js/addon' {
 		bpm(value: number): number;
 
 		/**
-		 * Set the global seed for deterministic randomness.
+		 * Set the per-instance seed for deterministic randomness in synth chains.
 		 *
-		 * When set, noise-based functions (noise, voronoi) will produce
-		 * reproducible patterns across runs. Set to null to disable
-		 * determinism and use time-based animation.
+		 * The seed applies to noise-based sources (`noise` and `voronoi`) on this
+		 * sketch's layer chains unless the chain sets its own seed with
+		 * `SynthSource.seed()`. Set to `null` to return to time-based animation.
 		 *
-		 * @param value - Seed value (any number) or null to disable
+		 * @param value - Seed value (any number) or `null` to disable
 		 * @returns The seed value that was set
 		 *
 		 * @example

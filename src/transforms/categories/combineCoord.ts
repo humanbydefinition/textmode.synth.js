@@ -185,10 +185,11 @@ declare module '../../core/SynthSource' {
 		 *
 		 * @param source - Modulation source
 		 * @param amount - Modulation amount (default: 0.1)
-		 * @category Coordinate modulation
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/modulate/sketch.js}
+		 *
+		 * @category Coordinate modulation
 		 */
 		modulate(source: SynthSource | SynthParameterValue, amount?: SynthParameterValue): this;
 
@@ -198,10 +199,11 @@ declare module '../../core/SynthSource' {
 		 * @param source - Modulation source
 		 * @param multiple - Scale multiplier (default: 1.0)
 		 * @param offset - Offset amount (default: 1.0)
-		 * @category Coordinate modulation
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/modulateScale/sketch.js}
+		 *
+		 * @category Coordinate modulation
 		 */
 		modulateScale(
 			source: SynthSource | SynthParameterValue,
@@ -215,10 +217,11 @@ declare module '../../core/SynthSource' {
 		 * @param source - Modulation source
 		 * @param multiple - Rotation multiplier (default: 1.0)
 		 * @param offset - Offset amount (default: 0.0)
-		 * @category Coordinate modulation
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/modulateRotate/sketch.js}
+		 *
+		 * @category Coordinate modulation
 		 */
 		modulateRotate(
 			source: SynthSource | SynthParameterValue,
@@ -232,10 +235,11 @@ declare module '../../core/SynthSource' {
 		 * @param source - Modulation source
 		 * @param multiple - Pixelation multiplier (default: 10.0)
 		 * @param offset - Offset amount (default: 3.0)
-		 * @category Coordinate modulation
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/modulatePixelate/sketch.js}
+		 *
+		 * @category Coordinate modulation
 		 */
 		modulatePixelate(
 			source: SynthSource | SynthParameterValue,
@@ -248,10 +252,11 @@ declare module '../../core/SynthSource' {
 		 *
 		 * @param source - Modulation source
 		 * @param nSides - Number of sides (default: 4.0)
-		 * @category Coordinate modulation
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/modulateKaleid/sketch.js}
+		 *
+		 * @category Coordinate modulation
 		 */
 		modulateKaleid(source: SynthSource | SynthParameterValue, nSides?: SynthParameterValue): this;
 
@@ -261,10 +266,11 @@ declare module '../../core/SynthSource' {
 		 * @param source - Modulation source
 		 * @param scrollX - X scroll amount (default: 0.5)
 		 * @param speed - Scroll speed (default: 0.0)
-		 * @category Coordinate modulation
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/modulateScrollX/sketch.js}
+		 *
+		 * @category Coordinate modulation
 		 */
 		modulateScrollX(
 			source: SynthSource | SynthParameterValue,
@@ -278,10 +284,11 @@ declare module '../../core/SynthSource' {
 		 * @param source - Modulation source
 		 * @param scrollY - Y scroll amount (default: 0.5)
 		 * @param speed - Scroll speed (default: 0.0)
-		 * @category Coordinate modulation
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/modulateScrollY/sketch.js}
+		 *
+		 * @category Coordinate modulation
 		 */
 		modulateScrollY(
 			source: SynthSource | SynthParameterValue,
@@ -297,10 +304,11 @@ declare module '../../core/SynthSource' {
 		 * @param repeatY - Y repetitions (default: 3.0)
 		 * @param offsetX - X offset (default: 0.5)
 		 * @param offsetY - Y offset (default: 0.5)
-		 * @category Coordinate modulation
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/modulateRepeat/sketch.js}
+		 *
+		 * @category Coordinate modulation
 		 */
 		modulateRepeat(
 			source: SynthSource | SynthParameterValue,
@@ -316,10 +324,11 @@ declare module '../../core/SynthSource' {
 		 * @param source - Modulation source
 		 * @param reps - Number of repetitions (default: 3.0)
 		 * @param offset - Offset amount (default: 0.5)
-		 * @category Coordinate modulation
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/modulateRepeatX/sketch.js}
+		 *
+		 * @category Coordinate modulation
 		 */
 		modulateRepeatX(
 			source: SynthSource | SynthParameterValue,
@@ -333,10 +342,11 @@ declare module '../../core/SynthSource' {
 		 * @param source - Modulation source
 		 * @param reps - Number of repetitions (default: 3.0)
 		 * @param offset - Offset amount (default: 0.5)
-		 * @category Coordinate modulation
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/modulateRepeatY/sketch.js}
+		 *
+		 * @category Coordinate modulation
 		 */
 		modulateRepeatY(
 			source: SynthSource | SynthParameterValue,
@@ -349,10 +359,11 @@ declare module '../../core/SynthSource' {
 		 *
 		 * @param source - Modulation source
 		 * @param amount - Modulation amount (default: 1.0)
-		 * @category Coordinate modulation
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/modulateHue/sketch.js}
+		 *
+		 * @category Coordinate modulation
 		 */
 		modulateHue(source: SynthSource | SynthParameterValue, amount?: SynthParameterValue): this;
 	}

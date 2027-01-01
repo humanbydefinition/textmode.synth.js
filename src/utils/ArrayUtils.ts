@@ -8,9 +8,11 @@
 import type { SynthContext } from '../core/types';
 
 /**
- * Easing functions from https://gist.github.com/gre/1650294
+ * Built-in easing functions for modulated array interpolation.
  *
- * @category Parameter Modulation
+ * Adapted from https://gist.github.com/gre/1650294.
+ *
+ * @category Parameter modulation
  */
 export const EASING_FUNCTIONS = {
 	linear: (t: number) => t,
@@ -30,13 +32,13 @@ export const EASING_FUNCTIONS = {
 };
 
 /**
- * Easing functions from https://gist.github.com/gre/1650294
+ * Name of a built-in easing function or a custom easing callback.
  *
- * Available easing functions: `'linear'`, `'easeInQuad'`, `'easeOutQuad'`, `'easeInOutQuad'`,
+ * Built-in names: `'linear'`, `'easeInQuad'`, `'easeOutQuad'`, `'easeInOutQuad'`,
  * `'easeInCubic'`, `'easeOutCubic'`, `'easeInOutCubic'`, `'easeInQuart'`, `'easeOutQuart'`,
- * `'easeInOutQuart'`, `'easeInQuint'`, `'easeOutQuint'`, `'easeInOutQuint'`, `'sin'`
+ * `'easeInOutQuart'`, `'easeInQuint'`, `'easeOutQuint'`, `'easeInOutQuint'`, and `'sin'`.
  *
- * @category Parameter Modulation
+ * @category Parameter modulation
  *
  * @example
  * {@includeCode ../../examples/EasingFunction/easingFunction/sketch.js}
@@ -44,13 +46,13 @@ export const EASING_FUNCTIONS = {
 export type EasingFunction = keyof typeof EASING_FUNCTIONS | ((t: number) => number);
 
 /**
- * Extended array interface with modulation methods.
+ * Numeric array that cycles through values over time with modulation methods.
  *
- * Arrays in textmode.synth.js behave like hydra - they cycle through values over time,
- * creating dynamic, time-varying parameters. This enables complex animations without
+ * Arrays in textmode.synth.js behave like hydra - they cycle through values over time
+ * with `fast`, `smooth`, `ease`, `offset` and `fit`, creating dynamic parameters without
  * manually tracking time or state.
  *
- * @category Parameter Modulation
+ * @category Parameter modulation
  *
  * @example
  * {@includeCode ../../examples/ModulatedArray/arrays/sketch.js}
