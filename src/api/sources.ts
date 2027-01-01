@@ -65,6 +65,7 @@ export function cellColor(
  * Create a synth source with cell background color defined using a grayscale value.
  *
  * @param gray - Grayscale value (0-1)
+ * @returns A source that sets the cell background to the specified shade of gray.
  *
  * @example
  * {@includeCode ../../examples/Composition/cellColor/cellColor3/sketch.js}
@@ -143,6 +144,7 @@ export function charColor(
  * Create a synth source with character foreground color defined using a grayscale value.
  *
  * @param gray - Grayscale value (0-1)
+ * @returns A source that sets the character foreground to the specified shade of gray.
  *
  * @example
  * {@includeCode ../../examples/Composition/charColor/charColor3/sketch.js}
@@ -164,6 +166,7 @@ export function charColor(
  * Generate a rotating radial gradient.
  *
  * @param speed - Rotation speed (default: 0.0)
+ * @returns A source that samples a radial gradient rotating at the specified speed.
  *
  * @example
  * {@includeCode ../../examples/SynthSource/gradient/sketch.js}
@@ -179,6 +182,7 @@ export function gradient(speed?: number | number[] | ((ctx: SynthContext) => num
  *
  * @param scale - Scale of the noise pattern (default: 10.0)
  * @param offset - Offset in noise space (default: 0.1)
+ * @returns A source that samples Perlin noise at the specified scale and offset.
  *
  * @example
  * {@includeCode ../../examples/SynthSource/noise/sketch.js}
@@ -199,6 +203,7 @@ export function noise(
  * @param speed - Animation speed (default: 0.5)
  * @param phase - Phase offset (default: 0.0)
  * @param contrast - Contrast adjustment (default: 1.0)
+ * @returns A source that combines sine waves into a plasma pattern.
  *
  * @example
  * {@includeCode ../../examples/SynthSource/plasma/sketch.js}
@@ -223,6 +228,7 @@ export function plasma(
  * @param angleB - Angle of second grating in radians (default: 1.5708)
  * @param speed - Animation speed (default: 0.1)
  * @param phase - Phase offset (default: 0.0)
+ * @returns A source that produces interference between the two gratings.
  *
  * @example
  * {@includeCode ../../examples/SynthSource/moire/sketch.js}
@@ -253,6 +259,7 @@ export function moire(
  * @param frequency - Frequency of the oscillation (default: 60.0)
  * @param sync - Synchronization offset (default: 0.1)
  * @param offset - Phase offset (default: 0.0)
+ * @returns A source that generates a sine wave with the specified frequency and phase.
  *
  * @example
  * {@includeCode ../../examples/SynthSource/osc/sketch.js}
@@ -309,6 +316,7 @@ export function paint(
  * Create a synth source with both character and cell colors defined using a grayscale value.
  *
  * @param gray - Grayscale value (0-1)
+ * @returns A source that uses the same shade of gray for characters and cell backgrounds.
  *
  * @example
  * {@includeCode ../../examples/Composition/paint/paint3/sketch.js}
@@ -336,6 +344,7 @@ export function paint(
  * @param sides - Number of sides (default: 3)
  * @param radius - Radius of the shape (default: 0.3)
  * @param smoothing - Edge smoothing amount (default: 0.01)
+ * @returns A source that generates a polygon with the specified radius and edge softness.
  *
  * @example
  * {@includeCode ../../examples/SynthSource/shape/sketch.js}
@@ -354,6 +363,7 @@ export function shape(
  * Generate a solid grayscale color.
  *
  * @param gray - Grayscale value (0-1)
+ * @returns A uniform source with the specified grayscale intensity.
  *
  * @example
  * {@includeCode ../../examples/SynthSource/solid/sketch.js}
@@ -369,6 +379,7 @@ export function solid(gray: SynthParameterValue): SynthSource;
  * @param g - Green channel (0-1, default: 0.0)
  * @param b - Blue channel (0-1, default: 0.0)
  * @param a - Alpha channel (0-1, default: 1.0)
+ * @returns A uniform source with the specified color and opacity.
  *
  * @example
  * {@includeCode ../../examples/SynthSource/solid2/sketch.js}
@@ -500,6 +511,7 @@ function isTextmodeLayerObject(source: unknown): source is TextmodeLayer {
  * @param scale - Scale of voronoi cells (default: 5.0)
  * @param speed - Animation speed (default: 0.3)
  * @param blending - Blending between cell regions (default: 0.3)
+ * @returns A source that generates a Voronoi pattern with adjustable cell boundaries.
  *
  * @example
  * {@includeCode ../../examples/SynthSource/voronoi/sketch.js}
