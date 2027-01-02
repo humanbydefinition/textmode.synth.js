@@ -8,12 +8,12 @@ import {
 	extendTextmodifierBpm,
 	extendTextmodifierSeed,
 	extendTextmodifierSynth,
-} from '../extensions/index.js';
-import { ShaderManager, synthDispose, synthRender } from '../lifecycle/index.js';
-import { clearSynthState } from '../extensions/textmodifier.js';
+} from '../extensions';
+import { ShaderManager, synthDispose, synthRender } from '../lifecycle';
+import { clearSynthState } from '../extensions/textmodifier';
 
 /**
- * textmode.synth.js plugin for textmode.js.
+ * Install the synth plugin on a textmode.js sketch.
  *
  * Adds procedural synthesis to {@link TextmodeLayer} instances through the
  * native textmode.js plugin system. Layer extensions (`synth`, `clearSynth`,
@@ -21,7 +21,7 @@ import { clearSynthState } from '../extensions/textmodifier.js';
  * via {@link TextmodePluginContext.defineExtension}, so the host owns their
  * cleanup when the plugin is removed.
  *
- * @category Workflow
+ * @category Core workflow
  */
 export const SynthPlugin: TextmodePlugin = {
 	name: packageMetadata.name,

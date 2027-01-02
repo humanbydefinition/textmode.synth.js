@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
-import { ArgumentLowerer, formatInt, formatVector, formatNumber } from '../../src/compiler/ArgumentLowerer.js';
-import { initArrayUtils } from '../../src/utils/ArrayUtils.js';
-import type { NormalizedTransformInput } from '../../src/transforms/TransformDefinition.js';
+import { ArgumentLowerer, formatInt, formatVector, formatNumber } from '../../src/compiler/ArgumentLowerer';
+import { initArrayUtils } from '../../src/utils/ArrayUtils';
+import type { NormalizedTransformInput } from '../../src/transforms/TransformDefinition';
 
 function input(
 	type: NormalizedTransformInput['type'],

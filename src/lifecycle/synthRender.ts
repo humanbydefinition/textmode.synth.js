@@ -5,15 +5,13 @@
  * to prevent WebGL errors from incomplete uniform state.
  */
 
-import type { TextmodeLayer } from 'textmode.js';
-import type { TextmodeFont, TextmodeShader } from 'textmode.js';
-import type { TextmodeFramebuffer, Textmodifier } from 'textmode.js';
-import { compileSynthSource } from '../compiler/SynthCompiler.js';
-import { CHANNEL_SUFFIXES, CHANNEL_SAMPLERS } from '../core/constants.js';
-import { collectExternalLayerRefs, collectTextmodeSourceRefs } from '../utils/index.js';
-import { getInstanceBpm, getInstanceSeed } from '../extensions/textmodifier.js';
-import type { SynthContext, LayerSynthState } from '../core/types.js';
-import { getLayerSynthState } from './layerState.js';
+import type { TextmodeFont, TextmodeFramebuffer, TextmodeLayer, TextmodeShader, Textmodifier } from 'textmode.js';
+import { compileSynthSource } from '../compiler/SynthCompiler';
+import { CHANNEL_SUFFIXES, CHANNEL_SAMPLERS } from '../core/constants';
+import { collectExternalLayerRefs, collectTextmodeSourceRefs } from '../utils';
+import { getInstanceBpm, getInstanceSeed } from '../extensions/textmodifier';
+import type { SynthContext, LayerSynthState } from '../core/types';
+import { getLayerSynthState } from './layerState';
 
 /**
  * Render synth source to layer framebuffers.
@@ -61,6 +59,7 @@ export function synthRender(
 					shouldCompile = true;
 				}
 			} catch (e) {
+				// eslint-disable-next-line no-console -- Report synth factory evaluation errors without crashing the render loop.
 				console.warn('[textmode.synth.js] Failed to evaluate synth factory:', e);
 			}
 		}
@@ -104,6 +103,7 @@ export function synthRender(
 				state.needsCompile = false;
 			})
 			.catch((error) => {
+				// eslint-disable-next-line no-console -- Surface async synth shader compilation failures.
 				if (!state.isDisposed) console.warn('[textmode.synth.js] Failed to compile synth shader:', error);
 			})
 			.finally(() => {
@@ -312,6 +312,7 @@ function applySynthUniforms(
 		for (const [layerId, info] of externalLayers) {
 			const extLayer = state.externalLayerMap.get(layerId);
 			if (!extLayer) {
+				// eslint-disable-next-line no-console -- Warn when a referenced external layer is missing.
 				console.warn(`[textmode.synth.js] External layer not found: ${layerId}`);
 				continue;
 			}
@@ -346,6 +347,7 @@ function applySynthUniforms(
 		for (const [sourceId, info] of textmodeSources) {
 			const tms = state.textmodeSourceMap.get(sourceId);
 			if (!tms) {
+				// eslint-disable-next-line no-console -- Warn when a referenced TextmodeSource is missing.
 				console.warn(`[textmode.synth.js] TextmodeSource not found: ${sourceId}`);
 				continue;
 			}
@@ -363,6 +365,7 @@ function applySynthUniforms(
 
 			// Check that the texture exists
 			if (!tms.texture) {
+				// eslint-disable-next-line no-console -- Warn when a referenced TextmodeSource texture is not ready.
 				console.warn(`[textmode.synth.js] TextmodeSource texture not loaded: ${sourceId}`);
 				continue;
 			}

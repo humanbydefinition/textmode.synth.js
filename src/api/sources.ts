@@ -4,12 +4,11 @@
  * @module
  */
 
-import type { SynthContext, SynthParameterValue, UpdatableTextmodeSource } from '../core/types.js';
-import { SynthSource } from '../core/SynthSource.js';
-import { getRuntime } from '../runtime/runtimeAccessor.js';
-import type { SourceFunction } from '../runtime/types.js';
-import type { TextmodeLayer } from 'textmode.js';
-import { TextmodeSource } from 'textmode.js';
+import type { SynthContext, SynthParameterValue, UpdatableTextmodeSource } from '../core/types';
+import { SynthSource } from '../core/SynthSource';
+import { getRuntime } from '../runtime/runtimeAccessor';
+import type { SourceFunction } from '../runtime/types';
+import type { TextmodeLayer, TextmodeSource } from 'textmode.js';
 
 /**
  * Resolve a registered standalone source function by name.
@@ -38,7 +37,7 @@ function sourceFunction(name: string): SourceFunction {
  * @example
  * {@includeCode ../../examples/Composition/cellColor/cellColor/sketch.js}
  *
- * @category Output Channels
+ * @category Output channels
  */
 export function cellColor(source: SynthSource): SynthSource;
 /**
@@ -53,7 +52,7 @@ export function cellColor(source: SynthSource): SynthSource;
  * @example
  * {@includeCode ../../examples/Composition/cellColor/cellColor2/sketch.js}
  *
- * @category Output Channels
+ * @category Output channels
  */
 export function cellColor(
 	r: SynthParameterValue,
@@ -66,11 +65,12 @@ export function cellColor(
  * Create a synth source with cell background color defined using a grayscale value.
  *
  * @param gray - Grayscale value (0-1)
+ * @returns A source that sets the cell background to the specified shade of gray.
  *
  * @example
  * {@includeCode ../../examples/Composition/cellColor/cellColor3/sketch.js}
  *
- * @category Output Channels
+ * @category Output channels
  */
 export function cellColor(gray: SynthParameterValue): SynthSource;
 
@@ -95,7 +95,7 @@ export function cellColor(
  * @example
  * {@includeCode ../../examples/Composition/char/char/sketch.js}
  *
- * @category Output Channels
+ * @category Output channels
  */
 export const char = (source: SynthSource): SynthSource => {
 	return new SynthSource({ charSource: source });
@@ -116,7 +116,7 @@ export const char = (source: SynthSource): SynthSource => {
  * @example
  * {@includeCode ../../examples/Composition/charColor/charColor/sketch.js}
  *
- * @category Output Channels
+ * @category Output channels
  */
 export function charColor(source: SynthSource): SynthSource;
 /**
@@ -131,7 +131,7 @@ export function charColor(source: SynthSource): SynthSource;
  * @example
  * {@includeCode ../../examples/Composition/charColor/charColor2/sketch.js}
  *
- * @category Output Channels
+ * @category Output channels
  */
 export function charColor(
 	r: SynthParameterValue,
@@ -144,11 +144,12 @@ export function charColor(
  * Create a synth source with character foreground color defined using a grayscale value.
  *
  * @param gray - Grayscale value (0-1)
+ * @returns A source that sets the character foreground to the specified shade of gray.
  *
  * @example
  * {@includeCode ../../examples/Composition/charColor/charColor3/sketch.js}
  *
- * @category Output Channels
+ * @category Output channels
  */
 export function charColor(gray: SynthParameterValue): SynthSource;
 
@@ -165,11 +166,12 @@ export function charColor(
  * Generate a rotating radial gradient.
  *
  * @param speed - Rotation speed (default: 0.0)
+ * @returns A source that samples a radial gradient rotating at the specified speed.
  *
  * @example
  * {@includeCode ../../examples/SynthSource/gradient/sketch.js}
  *
- * @category Sources & Sampling
+ * @category Sources & sampling
  */
 export function gradient(speed?: number | number[] | ((ctx: SynthContext) => number)): SynthSource {
 	return sourceFunction('gradient')(speed ?? null);
@@ -180,11 +182,12 @@ export function gradient(speed?: number | number[] | ((ctx: SynthContext) => num
  *
  * @param scale - Scale of the noise pattern (default: 10.0)
  * @param offset - Offset in noise space (default: 0.1)
+ * @returns A source that samples Perlin noise at the specified scale and offset.
  *
  * @example
  * {@includeCode ../../examples/SynthSource/noise/sketch.js}
  *
- * @category Sources & Sampling
+ * @category Sources & sampling
  */
 export function noise(
 	scale?: number | number[] | ((ctx: SynthContext) => number),
@@ -200,11 +203,12 @@ export function noise(
  * @param speed - Animation speed (default: 0.5)
  * @param phase - Phase offset (default: 0.0)
  * @param contrast - Contrast adjustment (default: 1.0)
+ * @returns A source that combines sine waves into a plasma pattern.
  *
  * @example
  * {@includeCode ../../examples/SynthSource/plasma/sketch.js}
  *
- * @category Sources & Sampling
+ * @category Sources & sampling
  */
 export function plasma(
 	scale?: number | number[] | ((ctx: SynthContext) => number),
@@ -224,11 +228,12 @@ export function plasma(
  * @param angleB - Angle of second grating in radians (default: 1.5708)
  * @param speed - Animation speed (default: 0.1)
  * @param phase - Phase offset (default: 0.0)
+ * @returns A source that produces interference between the two gratings.
  *
  * @example
  * {@includeCode ../../examples/SynthSource/moire/sketch.js}
  *
- * @category Sources & Sampling
+ * @category Sources & sampling
  */
 export function moire(
 	freqA?: number | number[] | ((ctx: SynthContext) => number),
@@ -254,11 +259,12 @@ export function moire(
  * @param frequency - Frequency of the oscillation (default: 60.0)
  * @param sync - Synchronization offset (default: 0.1)
  * @param offset - Phase offset (default: 0.0)
+ * @returns A source that generates a sine wave with the specified frequency and phase.
  *
  * @example
  * {@includeCode ../../examples/SynthSource/osc/sketch.js}
  *
- * @category Sources & Sampling
+ * @category Sources & sampling
  */
 export function osc(
 	frequency?: number | number[] | ((ctx: SynthContext) => number),
@@ -282,7 +288,7 @@ export function osc(
  * @example
  * {@includeCode ../../examples/Composition/paint/paint/sketch.js}
  *
- * @category Output Channels
+ * @category Output channels
  */
 export function paint(source: SynthSource): SynthSource;
 /**
@@ -297,7 +303,7 @@ export function paint(source: SynthSource): SynthSource;
  * @example
  * {@includeCode ../../examples/Composition/paint/paint2/sketch.js}
  *
- * @category Output Channels
+ * @category Output channels
  */
 export function paint(
 	r: SynthParameterValue,
@@ -310,11 +316,12 @@ export function paint(
  * Create a synth source with both character and cell colors defined using a grayscale value.
  *
  * @param gray - Grayscale value (0-1)
+ * @returns A source that uses the same shade of gray for characters and cell backgrounds.
  *
  * @example
  * {@includeCode ../../examples/Composition/paint/paint3/sketch.js}
  *
- * @category Output Channels
+ * @category Output channels
  */
 export function paint(gray: SynthParameterValue): SynthSource;
 
@@ -337,11 +344,12 @@ export function paint(
  * @param sides - Number of sides (default: 3)
  * @param radius - Radius of the shape (default: 0.3)
  * @param smoothing - Edge smoothing amount (default: 0.01)
+ * @returns A source that generates a polygon with the specified radius and edge softness.
  *
  * @example
  * {@includeCode ../../examples/SynthSource/shape/sketch.js}
  *
- * @category Sources & Sampling
+ * @category Sources & sampling
  */
 export function shape(
 	sides?: number | number[] | ((ctx: SynthContext) => number),
@@ -355,11 +363,12 @@ export function shape(
  * Generate a solid grayscale color.
  *
  * @param gray - Grayscale value (0-1)
+ * @returns A uniform source with the specified grayscale intensity.
  *
  * @example
  * {@includeCode ../../examples/SynthSource/solid/sketch.js}
  *
- * @category Sources & Sampling
+ * @category Sources & sampling
  */
 export function solid(gray: SynthParameterValue): SynthSource;
 
@@ -370,11 +379,12 @@ export function solid(gray: SynthParameterValue): SynthSource;
  * @param g - Green channel (0-1, default: 0.0)
  * @param b - Blue channel (0-1, default: 0.0)
  * @param a - Alpha channel (0-1, default: 1.0)
+ * @returns A uniform source with the specified color and opacity.
  *
  * @example
  * {@includeCode ../../examples/SynthSource/solid2/sketch.js}
  *
- * @category Sources & Sampling
+ * @category Sources & sampling
  */
 export function solid(
 	r?: SynthParameterValue,
@@ -428,7 +438,7 @@ export function solid(
  * @example
  * {@includeCode ../../examples/SynthSource/src/sketch.js}
  *
- * @category Sources & Sampling
+ * @category Sources & sampling
  */
 export const src = (
 	source?: TextmodeLayer | TextmodeSource | (() => TextmodeSource | TextmodeLayer | undefined)
@@ -501,11 +511,12 @@ function isTextmodeLayerObject(source: unknown): source is TextmodeLayer {
  * @param scale - Scale of voronoi cells (default: 5.0)
  * @param speed - Animation speed (default: 0.3)
  * @param blending - Blending between cell regions (default: 0.3)
+ * @returns A source that generates a Voronoi pattern with adjustable cell boundaries.
  *
  * @example
  * {@includeCode ../../examples/SynthSource/voronoi/sketch.js}
  *
- * @category Sources & Sampling
+ * @category Sources & sampling
  */
 export function voronoi(
 	scale?: number | number[] | ((ctx: SynthContext) => number),

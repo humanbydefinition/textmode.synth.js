@@ -5,9 +5,9 @@
  * brightness, contrast, saturation, hue shifting, and color manipulation.
  */
 
-import { defineTransform, type TransformDefinition, type TransformInput } from '../TransformDefinition.js';
-import { TT_COLOR } from '../../core/constants.js';
-import type { SynthParameterValue } from '../../core/types.js';
+import { defineTransform, type TransformDefinition, type TransformInput } from '../TransformDefinition';
+import { TT_COLOR } from '../../core/constants';
+import type { SynthParameterValue } from '../../core/types';
 
 const CHANNEL_INPUTS: TransformInput[] = [
 	{ name: 'scale', type: 'float', default: 1.0 },
@@ -262,16 +262,17 @@ export const COLOR_TRANSFORMS: TransformDefinition[] = [
 
 // ── Type Declarations ──────────────────────────────────────────────────────────
 
-declare module '../../core/SynthSource.js' {
+declare module '../../core/SynthSource' {
 	interface SynthSource {
 		/**
 		 * Adjust brightness.
 		 *
 		 * @param amount - Brightness adjustment amount (default: 0.4)
-		 * @category Color transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/brightness/sketch.js}
+		 *
+		 * @category Tone & thresholds
 		 */
 		brightness(amount?: SynthParameterValue): this;
 
@@ -279,10 +280,11 @@ declare module '../../core/SynthSource.js' {
 		 * Adjust contrast.
 		 *
 		 * @param amount - Contrast amount (default: 1.6)
-		 * @category Color transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/contrast/sketch.js}
+		 *
+		 * @category Tone & thresholds
 		 */
 		contrast(amount?: SynthParameterValue): this;
 
@@ -290,10 +292,11 @@ declare module '../../core/SynthSource.js' {
 		 * Invert colors.
 		 *
 		 * @param amount - Inversion amount (default: 1.0)
-		 * @category Color transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/invert/sketch.js}
+		 *
+		 * @category Color channels
 		 */
 		invert(amount?: SynthParameterValue): this;
 
@@ -301,10 +304,11 @@ declare module '../../core/SynthSource.js' {
 		 * Adjust color saturation.
 		 *
 		 * @param amount - Saturation amount (default: 2.0)
-		 * @category Color transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/saturate/sketch.js}
+		 *
+		 * @category Color channels
 		 */
 		saturate(amount?: SynthParameterValue): this;
 
@@ -312,10 +316,11 @@ declare module '../../core/SynthSource.js' {
 		 * Shift hue.
 		 *
 		 * @param hue - Hue shift amount (default: 0.4)
-		 * @category Color transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/hue/sketch.js}
+		 *
+		 * @category Color channels
 		 */
 		hue(hue?: SynthParameterValue): this;
 
@@ -323,10 +328,11 @@ declare module '../../core/SynthSource.js' {
 		 * Apply colorama effect (hue rotation based on luminance).
 		 *
 		 * @param amount - Effect amount (default: 0.005)
-		 * @category Color transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/colorama/sketch.js}
+		 *
+		 * @category Color channels
 		 */
 		colorama(amount?: SynthParameterValue): this;
 
@@ -335,10 +341,11 @@ declare module '../../core/SynthSource.js' {
 		 *
 		 * @param bins - Number of color bins (default: 3.0)
 		 * @param gamma - Gamma correction (default: 0.6)
-		 * @category Color transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/posterize/sketch.js}
+		 *
+		 * @category Tone & thresholds
 		 */
 		posterize(bins?: SynthParameterValue, gamma?: SynthParameterValue): this;
 
@@ -347,10 +354,11 @@ declare module '../../core/SynthSource.js' {
 		 *
 		 * @param threshold - Threshold value (default: 0.5)
 		 * @param tolerance - Tolerance range (default: 0.1)
-		 * @category Color transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/luma/sketch.js}
+		 *
+		 * @category Tone & thresholds
 		 */
 		luma(threshold?: SynthParameterValue, tolerance?: SynthParameterValue): this;
 
@@ -359,10 +367,11 @@ declare module '../../core/SynthSource.js' {
 		 *
 		 * @param threshold - Threshold value (default: 0.5)
 		 * @param tolerance - Tolerance range (default: 0.04)
-		 * @category Color transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/thresh/sketch.js}
+		 *
+		 * @category Tone & thresholds
 		 */
 		thresh(threshold?: SynthParameterValue, tolerance?: SynthParameterValue): this;
 
@@ -370,10 +379,11 @@ declare module '../../core/SynthSource.js' {
 		 * Multiply all channels by a scalar value (grayscale).
 		 *
 		 * @param gray - Scalar multiplier
-		 * @category Color transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/color/sketch.js}
+		 *
+		 * @category Color channels
 		 */
 		color(gray: SynthParameterValue): this;
 		/**
@@ -386,10 +396,11 @@ declare module '../../core/SynthSource.js' {
 		 * @param g - Green channel multiplier (default: 1.0)
 		 * @param b - Blue channel multiplier (default: 1.0)
 		 * @param a - Alpha channel multiplier (default: 1.0)
-		 * @category Color transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/color2/sketch.js}
+		 *
+		 * @category Color channels
 		 */
 		color(r?: SynthParameterValue, g?: SynthParameterValue, b?: SynthParameterValue, a?: SynthParameterValue): this;
 
@@ -398,10 +409,11 @@ declare module '../../core/SynthSource.js' {
 		 *
 		 * @param scale - Scale multiplier (default: 1.0)
 		 * @param offset - Offset amount (default: 0.0)
-		 * @category Color transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/r/sketch.js}
+		 *
+		 * @category Color channels
 		 */
 		r(scale?: SynthParameterValue, offset?: SynthParameterValue): this;
 
@@ -410,10 +422,11 @@ declare module '../../core/SynthSource.js' {
 		 *
 		 * @param scale - Scale multiplier (default: 1.0)
 		 * @param offset - Offset amount (default: 0.0)
-		 * @category Color transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/g/sketch.js}
+		 *
+		 * @category Color channels
 		 */
 		g(scale?: SynthParameterValue, offset?: SynthParameterValue): this;
 
@@ -422,10 +435,11 @@ declare module '../../core/SynthSource.js' {
 		 *
 		 * @param scale - Scale multiplier (default: 1.0)
 		 * @param offset - Offset amount (default: 0.0)
-		 * @category Color transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/b/sketch.js}
+		 *
+		 * @category Color channels
 		 */
 		b(scale?: SynthParameterValue, offset?: SynthParameterValue): this;
 
@@ -436,10 +450,11 @@ declare module '../../core/SynthSource.js' {
 		 * @param g - Green channel shift (default: 0.0)
 		 * @param b - Blue channel shift (default: 0.0)
 		 * @param a - Alpha channel shift (default: 0.0)
-		 * @category Color transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/shift/sketch.js}
+		 *
+		 * @category Color channels
 		 */
 		shift(r?: SynthParameterValue, g?: SynthParameterValue, b?: SynthParameterValue, a?: SynthParameterValue): this;
 
@@ -447,10 +462,11 @@ declare module '../../core/SynthSource.js' {
 		 * Apply gamma correction for nonlinear brightness control.
 		 *
 		 * @param amount - Gamma value (default: 1.0, < 1.0 brightens, > 1.0 darkens)
-		 * @category Color transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/gamma/sketch.js}
+		 *
+		 * @category Tone & thresholds
 		 */
 		gamma(amount?: SynthParameterValue): this;
 
@@ -462,10 +478,11 @@ declare module '../../core/SynthSource.js' {
 		 * @param outMin - Output minimum (default: 0.0)
 		 * @param outMax - Output maximum (default: 1.0)
 		 * @param gamma - Gamma correction (default: 1.0)
-		 * @category Color transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/levels/sketch.js}
+		 *
+		 * @category Tone & thresholds
 		 */
 		levels(
 			inMin?: SynthParameterValue,
@@ -480,25 +497,27 @@ declare module '../../core/SynthSource.js' {
 		 *
 		 * @param min - Minimum value (default: 0.0)
 		 * @param max - Maximum value (default: 1.0)
-		 * @category Color transforms
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/clamp/sketch.js}
+		 *
+		 * @category Tone & thresholds
 		 */
 		clamp(min?: SynthParameterValue, max?: SynthParameterValue): this;
 
 		/**
-		 * Set a seed for deterministic randomness in this source chain.
+		 * Set a seed for deterministic randomness in this chain.
 		 *
-		 * When set, noise-based functions (noise, voronoi) will produce
-		 * reproducible patterns. Different seeds produce different patterns.
+		 * Chain seed transforms run before sampling, so they replace the sketch
+		 * seed set by `t.seed()` for this chain. Noise-based transforms (`noise`
+		 * and `voronoi`) then produce reproducible patterns for the same seed.
 		 *
-		 * @param value - Seed value (any number)
-		 *
-		 * @category Determinism
+		 * @param value - Dynamic parameter for the seed value (number, array or callback)
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/seed/sketch.js}
+		 *
+		 * @category Chain utilities
 		 */
 		seed(value: SynthParameterValue): this;
 	}

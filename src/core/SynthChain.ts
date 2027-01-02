@@ -1,5 +1,5 @@
-import type { SynthParameterValue } from './types.js';
-import type { RegisteredTransform } from '../transforms/TransformDefinition.js';
+import type { SynthParameterValue } from './types';
+import type { RegisteredTransform } from '../transforms/TransformDefinition';
 
 /**
  * A recorded transform in the synthesis chain.
@@ -51,17 +51,17 @@ export class SynthChain {
 	}
 
 	/**
-	 * Get all transforms in this chain (readonly view).
-	 */
-	public get transforms(): readonly TransformRecord[] {
-		return this._transforms;
-	}
-
-	/**
 	 * Push a transform to this chain (internal mutation).
 	 */
 	public push(record: TransformRecord): void {
 		this._transforms.push(record);
+	}
+
+	/**
+	 * Get all transforms in this chain (readonly view).
+	 */
+	public get transforms(): readonly TransformRecord[] {
+		return this._transforms;
 	}
 
 	/**

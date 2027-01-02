@@ -21,10 +21,10 @@
  * - Invalid values fail at compile time rather than silently falling back.
  */
 
-import type { SynthContext, SynthUniform, GLSLType } from '../core/types.js';
-import { getArrayValue, isModulatedArray, type ModulatedArray } from '../utils/ArrayUtils.js';
-import { createDynamicUpdater } from '../utils/SafeEvaluator.js';
-import type { NormalizedTransformInput } from '../transforms/TransformDefinition.js';
+import type { SynthContext, SynthUniform, GLSLType } from '../core/types';
+import { getArrayValue, isModulatedArray, type ModulatedArray } from '../utils/ArrayUtils';
+import { createDynamicUpdater } from '../utils/SafeEvaluator';
+import type { NormalizedTransformInput } from '../transforms/TransformDefinition';
 
 export interface LoweredArgument {
 	/** GLSL code to use in the function call. */
@@ -40,9 +40,9 @@ export class ArgumentLowerer {
 	/**
 	 * Lower a single argument against its declared input type.
 	 *
-	 * @param input The declared (normalized) input
-	 * @param value The user-provided value or the input default
-	 * @param prefix Uniform name prefix (stable across recompiles)
+	 * @param input - The declared (normalized) input
+	 * @param value - The user-provided value or the input default
+	 * @param prefix - Uniform name prefix (stable across recompiles)
 	 */
 	public process(input: NormalizedTransformInput, value: unknown, prefix: string): LoweredArgument {
 		if (input.type === 'float' || input.type === 'int') {

@@ -1,8 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import '../../src/index.js';
-import { osc, noise, solid, src, char, cellColor } from '../../src/api/index.js';
-import { compileSynthSource } from '../../src/compiler/SynthCompiler.js';
-import { CHANNEL_SAMPLERS } from '../../src/core/constants.js';
+import '../../src/index';
+import { exposeSynthGlobals } from '../../src/index';
+import { osc, noise, solid, src, char, cellColor } from '../../src/api/index';
+import { compileSynthSource } from '../../src/compiler/SynthCompiler';
+import { CHANNEL_SAMPLERS } from '../../src/core/constants';
 
 /**
  * Phase 1 behavior fixtures. These characterize observable compilation behavior
@@ -87,6 +88,7 @@ describe('public behavior fixtures', () => {
 
 	it('keeps the built-in global exposure surface intact', () => {
 		if (typeof window === 'undefined') return;
+		const restore = exposeSynthGlobals();
 		for (const name of [
 			'osc',
 			'noise',
@@ -109,5 +111,6 @@ describe('public behavior fixtures', () => {
 		]) {
 			expect((window as unknown as Record<string, unknown>)[name]).toBeDefined();
 		}
+		restore();
 	});
 });

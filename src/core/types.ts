@@ -6,16 +6,14 @@
  * context interfaces, and shader compilation types.
  */
 
-import type { TextmodeFramebuffer, TextmodeShader } from 'textmode.js';
-import type { TextmodeLayer } from 'textmode.js';
-import type { SynthSource } from './SynthSource.js';
-import type { CompiledSynthShader } from '../compiler/types.js';
-import type { CharacterResolver } from '../utils/CharacterResolver.js';
-import { TextmodeSource } from 'textmode.js';
-import { TT_SRC, TT_COORD, TT_COLOR, TT_COMBINE, TT_COMBINE_COORD } from './constants.js';
+import type { TextmodeFramebuffer, TextmodeLayer, TextmodeShader, TextmodeSource } from 'textmode.js';
+import type { SynthSource } from './SynthSource';
+import type { CompiledSynthShader } from '../compiler/types';
+import type { CharacterResolver } from '../utils/CharacterResolver';
+import { TT_SRC, TT_COORD, TT_COLOR, TT_COMBINE, TT_COMBINE_COORD } from './constants';
 
 /**
- * Transform type categories determining how functions compose in the shader pipeline.
+ * Transform kind that determines how a custom transform composes in the shader pipeline.
  *
  * Each type has specific input/output signatures:
  * - `src`: Source generators that produce colors from UV coordinates
@@ -24,20 +22,21 @@ import { TT_SRC, TT_COORD, TT_COLOR, TT_COMBINE, TT_COMBINE_COORD } from './cons
  * - `combine`: Blending operations that combine two color sources
  * - `combineCoord`: Modulation that uses one source to affect another's coordinates
  *
- * @category Extensibility
+ * @category Custom transforms
  */
-export type SynthTransformType =
-	typeof TT_SRC | typeof TT_COORD | typeof TT_COLOR | typeof TT_COMBINE | typeof TT_COMBINE_COORD;
+export type SynthTransformType = 'src' | 'coord' | 'color' | 'combine' | 'combineCoord';
 
 /**
  * GLSL type for transform inputs.
+ *
+ * @inline
  */
 export type GLSLType = 'float' | 'vec2' | 'vec3' | 'vec4' | 'int' | 'sampler2D';
 
 /**
- * Input parameter definition for a transform function.
+ * Input parameter accepted by a custom transform definition.
  *
- * @category Extensibility
+ * @category Custom transforms
  */
 export interface TransformInput {
 	/**
@@ -55,7 +54,7 @@ export interface TransformInput {
 }
 
 /**
- * Dynamic parameter value types supported by the synth system.
+ * Static value, array, callback, or source accepted as a transform parameter.
  *
  * - `number`: Static numeric value
  * - `number[]`: Array of numbers for vector types or modulated arrays (hydra-like)
@@ -64,7 +63,7 @@ export interface TransformInput {
  * - `SynthSource`: Nested synth chain for combine/modulate operations
  * - `null`: Use default value
  *
- * @category Parameter Modulation
+ * @category Parameter modulation
  */
 export type SynthParameterValue =
 	| number
@@ -76,9 +75,9 @@ export type SynthParameterValue =
 	| null;
 
 /**
- * Context passed to dynamic parameter functions during rendering.
+ * Runtime context passed to dynamic parameter callbacks during rendering.
  *
- * @category Parameter Modulation
+ * @category Parameter modulation
  *
  * @example
  * ```javascript
@@ -291,7 +290,7 @@ export const TRANSFORM_TYPE_INFO: Record<
 	SynthTransformType,
 	{
 		returnType: string;
-		args: Array<{ type: string; name: string }>;
+		args: { type: string; name: string }[];
 	}
 > = {
 	[TT_SRC]: {

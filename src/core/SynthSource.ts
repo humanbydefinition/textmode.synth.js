@@ -4,12 +4,12 @@ import type {
 	ExternalLayerReference,
 	TextmodeSourceReference,
 	UpdatableTextmodeSource,
-} from './types.js';
-import { SynthChain, type TransformRecord } from './SynthChain.js';
-import { getRuntime } from '../runtime/runtimeAccessor.js';
-import type { SynthRuntime } from '../runtime/SynthRuntime.js';
-import type { RegisteredTransform } from '../transforms/TransformDefinition.js';
-import { generateSourceId, isTextmodeSourceLike } from '../utils/TextmodeSourceGuard.js';
+} from './types';
+import { SynthChain, type TransformRecord } from './SynthChain';
+import { getRuntime } from '../runtime/runtimeAccessor';
+import type { SynthRuntime } from '../runtime/SynthRuntime';
+import type { RegisteredTransform } from '../transforms/TransformDefinition';
+import { generateSourceId, isTextmodeSourceLike } from '../utils/TextmodeSourceGuard';
 
 /**
  * Options for creating a new SynthSource.
@@ -28,37 +28,40 @@ export interface SynthSourceCreateOptions {
 }
 
 /**
- * A chainable synthesis source that accumulates transforms to be compiled into a shader.
+ * Build a reusable synthesis chain from procedural sources and transforms.
  *
- * This is the core class that enables hydra-like method chaining for
- * generating procedural textmode visuals. Each method call adds a
- * transform to the chain, which is later compiled into a GLSL shader.
+ * Chainable methods update the current source and return it. Call {@link SynthSource.clone}
+ * before adding transforms to create a variation that leaves the original source intact.
+ * Apply the chain with `layer.synth()` or `t.synth()` to compile it into a GLSL shader.
  *
- * @category Synthesis Chains
+ * @category Core workflow
  *
- * @categoryDescription Sources & Sampling
- * Methods that begin a chain from procedural patterns, feedback, or a sampled source.
+ * @categoryDescription Sources & sampling
+ * Generate a pattern or sample an input within a chain.
  *
- * @categoryDescription Coordinate transforms
- * Methods that reshape the sampling coordinates before a source is evaluated.
+ * @categoryDescription Position & repetition
+ * Move, resize, rotate or tile the pattern.
  *
- * @categoryDescription Color transforms
- * Methods that adjust, extract, or remap the colors produced by a source.
+ * @categoryDescription Coordinate effects
+ * Reshape the sampling grid or apply symmetry.
+ *
+ * @categoryDescription Color channels
+ * Select or adjust channels and shift the color palette.
+ *
+ * @categoryDescription Tone & thresholds
+ * Control brightness, value ranges and cutoffs.
  *
  * @categoryDescription Combining sources
- * Methods that blend, mask, or layer one synth source with another.
+ * Blend, mask or combine the values of two sources.
  *
  * @categoryDescription Coordinate modulation
- * Methods that use one source to distort another source's coordinates.
+ * Use another source to vary how coordinates are sampled.
  *
- * @categoryDescription Output Channels
- * Methods that choose characters and route values to character and cell colors.
+ * @categoryDescription Output channels
+ * Map the chain to glyphs and foreground or background colors.
  *
  * @categoryDescription Chain utilities
- * Methods for reusing or copying an existing synthesis chain.
- *
- * @categoryDescription Determinism
- * Methods that make noise-based source chains reproducible.
+ * Copy a chain, apply a named transform or set a reproducible seed.
  *
  * @showCategories
  *
@@ -115,7 +118,7 @@ export class SynthSource {
 	/**
 	 * Create a new SynthSource.
 	 *
-	 * @param options Optional initialization options
+	 * @param options - Optional initialization options
 	 * @ignore
 	 */
 	constructor(options?: SynthSourceCreateOptions) {
@@ -128,17 +131,6 @@ export class SynthSource {
 		this._externalLayerRefs = options?.externalLayerRefs ?? new Map();
 		this._textmodeSourceRefs = options?.textmodeSourceRefs ?? new Map();
 		this._runtime = options?.runtime;
-	}
-
-	/**
-	 * The runtime this source resolves transforms through.
-	 * Sources created by an isolated runtime keep that identity; sources from
-	 * the default runtime resolve the module-level active runtime.
-	 *
-	 * @ignore
-	 */
-	public get runtime(): SynthRuntime {
-		return this._runtime ?? getRuntime();
 	}
 
 	/**
@@ -220,12 +212,12 @@ export class SynthSource {
 	 * @param args - Arguments resolved against the declared inputs
 	 * @returns The SynthSource for chaining
 	 *
-	 * @category Chain utilities
-	 *
 	 * @example
 	 * ```js
 	 * source.transform('duotone', [0.02, 0.04, 0.12], [1, 0.4, 0.1]);
 	 * ```
+	 *
+	 * @category Chain utilities
 	 */
 	public transform(name: string, ...args: SynthParameterValue[]): this {
 		return this.addTransform(name, args);
@@ -311,13 +303,13 @@ export class SynthSource {
 	 * Map character indices to a specific character set.
 	 * This is the primary textmode-native way to define which characters to use.
 	 *
-	 * @param chars A string of characters to map indices to
+	 * @param chars - A string of characters to map indices to
 	 * @returns The SynthSource for chaining
-	 *
-	 * @category Output Channels
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/charMap/sketch.js}
+	 *
+	 * @category Output channels
 	 */
 	public charMap(chars: string): this {
 		if (chars.length === 0) {
@@ -362,15 +354,15 @@ export class SynthSource {
 	/**
 	 * Set the character foreground color using a color source chain.
 	 *
-	 * @param source A SynthSource producing color values, or RGBA values
+	 * @param source - A SynthSource producing color values, or RGBA values
 	 * @returns The SynthSource for chaining
-	 *
-	 * @category Output Channels
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/charColor/sketch.js}
+	 *
+	 * @category Output channels
 	 */
-	charColor(source: SynthSource): this;
+	public charColor(source: SynthSource): this;
 	/**
 	 * Set the character foreground color using RGBA values.
 	 *
@@ -382,8 +374,16 @@ export class SynthSource {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/charColor2/sketch.js}
+	 *
+	 * @category Output channels
 	 */
-	charColor(r: SynthParameterValue, g?: SynthParameterValue, b?: SynthParameterValue, a?: SynthParameterValue): this;
+	public charColor(
+		r: SynthParameterValue,
+		g?: SynthParameterValue,
+		b?: SynthParameterValue,
+		a?: SynthParameterValue
+	): this;
+
 	/**
 	 * Set the character foreground color using a grayscale value.
 	 *
@@ -391,8 +391,10 @@ export class SynthSource {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/charColor3/sketch.js}
+	 *
+	 * @category Output channels
 	 */
-	charColor(gray: SynthParameterValue): this;
+	public charColor(gray: SynthParameterValue): this;
 	public charColor(
 		rOrSource: SynthParameterValue | SynthSource,
 		g?: SynthParameterValue,
@@ -408,13 +410,13 @@ export class SynthSource {
 	 * The number of characters is determined by `charMap()` if defined,
 	 * otherwise falls back to the total characters in the layer's font.
 	 *
-	 * @param source A synth source producing character indices
+	 * @param source - A synth source producing character indices
 	 * @returns The SynthSource for chaining
-	 *
-	 * @category Output Channels
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/char/sketch.js}
+	 *
+	 * @category Output channels
 	 */
 	public char(source: SynthSource): this {
 		this._assertSameRuntime(source);
@@ -425,15 +427,15 @@ export class SynthSource {
 	/**
 	 * Set the cell background colors using a color source chain.
 	 *
-	 * @param source A SynthSource producing color values, or RGBA values
+	 * @param source - A SynthSource producing color values, or RGBA values
 	 * @returns The SynthSource for chaining
-	 *
-	 * @category Output Channels
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/cellColor/sketch.js}
+	 *
+	 * @category Output channels
 	 */
-	cellColor(source: SynthSource): this;
+	public cellColor(source: SynthSource): this;
 	/**
 	 * Set the cell background color using RGBA values.
 	 *
@@ -445,8 +447,16 @@ export class SynthSource {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/cellColor2/sketch.js}
+	 *
+	 * @category Output channels
 	 */
-	cellColor(r: SynthParameterValue, g?: SynthParameterValue, b?: SynthParameterValue, a?: SynthParameterValue): this;
+	public cellColor(
+		r: SynthParameterValue,
+		g?: SynthParameterValue,
+		b?: SynthParameterValue,
+		a?: SynthParameterValue
+	): this;
+
 	/**
 	 * Set the cell background color using a grayscale value.
 	 *
@@ -454,8 +464,10 @@ export class SynthSource {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/cellColor3/sketch.js}
+	 *
+	 * @category Output channels
 	 */
-	cellColor(gray: SynthParameterValue): this;
+	public cellColor(gray: SynthParameterValue): this;
 	public cellColor(
 		rOrSource: SynthParameterValue | SynthSource,
 		g?: SynthParameterValue,
@@ -474,15 +486,15 @@ export class SynthSource {
 	 *
 	 * Otherwise useful for pixel art styles where both colors are the same, making the characters redundant.
 	 *
-	 * @param source A SynthSource producing color values
+	 * @param source - A SynthSource producing color values
 	 * @returns The SynthSource for chaining
-	 *
-	 * @category Output Channels
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/paint/sketch.js}
+	 *
+	 * @category Output channels
 	 */
-	paint(source: SynthSource): this;
+	public paint(source: SynthSource): this;
 	/**
 	 * Set both character foreground and cell background color using RGBA values.
 	 *
@@ -494,8 +506,16 @@ export class SynthSource {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/paint2/sketch.js}
+	 *
+	 * @category Output channels
 	 */
-	paint(r: SynthParameterValue, g?: SynthParameterValue, b?: SynthParameterValue, a?: SynthParameterValue): this;
+	public paint(
+		r: SynthParameterValue,
+		g?: SynthParameterValue,
+		b?: SynthParameterValue,
+		a?: SynthParameterValue
+	): this;
+
 	/**
 	 * Set both character foreground and cell background color using a grayscale value.
 	 *
@@ -503,8 +523,10 @@ export class SynthSource {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/paint3/sketch.js}
+	 *
+	 * @category Output channels
 	 */
-	paint(gray: SynthParameterValue): this;
+	public paint(gray: SynthParameterValue): this;
 	public paint(
 		rOrSource: SynthParameterValue | SynthSource,
 		g?: SynthParameterValue,
@@ -524,10 +546,10 @@ export class SynthSource {
 	 *
 	 * @returns A new SynthSource with the same transform chain
 	 *
-	 * @category Chain utilities
-	 *
 	 * @example
 	 * {@includeCode ../../examples/SynthSource/clone/sketch.js}
+	 *
+	 * @category Chain utilities
 	 */
 	public clone(): SynthSource {
 		// Clone nested sources
@@ -559,6 +581,17 @@ export class SynthSource {
 			externalLayerRefs: clonedExternalLayerRefs,
 			textmodeSourceRefs: clonedTextmodeSourceRefs,
 		});
+	}
+
+	/**
+	 * The runtime this source resolves transforms through.
+	 * Sources created by an isolated runtime keep that identity; sources from
+	 * the default runtime resolve the module-level active runtime.
+	 *
+	 * @ignore
+	 */
+	public get runtime(): SynthRuntime {
+		return this._runtime ?? getRuntime();
 	}
 
 	/**

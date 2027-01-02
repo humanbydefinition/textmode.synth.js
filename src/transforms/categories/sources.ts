@@ -5,9 +5,9 @@
  * They are the starting point of most synth chains.
  */
 
-import { defineTransform, type TransformDefinition } from '../TransformDefinition.js';
-import { CHANNEL_SAMPLERS, TT_SRC } from '../../core/constants.js';
-import type { SynthParameterValue } from '../../core/types.js';
+import { defineTransform, type TransformDefinition } from '../TransformDefinition';
+import { CHANNEL_SAMPLERS, TT_SRC } from '../../core/constants';
+import type { SynthParameterValue } from '../../core/types';
 
 export const osc = defineTransform({
 	name: 'osc',
@@ -211,7 +211,7 @@ export const SOURCE_TRANSFORMS: TransformDefinition[] = [
 
 // ── Type Declarations ──────────────────────────────────────────────────────────
 
-declare module '../../core/SynthSource.js' {
+declare module '../../core/SynthSource' {
 	interface SynthSource {
 		/**
 		 * Generate oscillating patterns using sine waves.
@@ -219,10 +219,11 @@ declare module '../../core/SynthSource.js' {
 		 * @param frequency - Frequency of the oscillation (default: 60.0)
 		 * @param sync - Synchronization offset (default: 0.1)
 		 * @param offset - Phase offset (default: 0.0)
-		 * @category Sources & Sampling
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/osc/sketch.js}
+		 *
+		 * @category Sources & sampling
 		 */
 		osc(frequency?: SynthParameterValue, sync?: SynthParameterValue, offset?: SynthParameterValue): this;
 
@@ -231,10 +232,11 @@ declare module '../../core/SynthSource.js' {
 		 *
 		 * @param scale - Scale of the noise pattern (default: 10.0)
 		 * @param speed - Animation speed (default: 0.1)
-		 * @category Sources & Sampling
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/noise/sketch.js}
+		 *
+		 * @category Sources & sampling
 		 */
 		noise(scale?: SynthParameterValue, speed?: SynthParameterValue): this;
 
@@ -245,10 +247,11 @@ declare module '../../core/SynthSource.js' {
 		 * @param speed - Animation speed (default: 0.5)
 		 * @param phase - Phase offset (default: 0.0)
 		 * @param contrast - Contrast adjustment (default: 1.0)
-		 * @category Sources & Sampling
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/plasma/sketch.js}
+		 *
+		 * @category Sources & sampling
 		 */
 		plasma(
 			scale?: SynthParameterValue,
@@ -266,10 +269,11 @@ declare module '../../core/SynthSource.js' {
 		 * @param angleB - Angle of second grating in radians (default: 1.5708)
 		 * @param speed - Animation speed (default: 0.1)
 		 * @param phase - Phase offset (default: 0.0)
-		 * @category Sources & Sampling
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/moire/sketch.js}
+		 *
+		 * @category Sources & sampling
 		 */
 		moire(
 			freqA?: SynthParameterValue,
@@ -286,10 +290,11 @@ declare module '../../core/SynthSource.js' {
 		 * @param scale - Scale of voronoi cells (default: 5.0)
 		 * @param speed - Animation speed (default: 0.3)
 		 * @param blending - Blending between cell regions (default: 0.3)
-		 * @category Sources & Sampling
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/voronoi/sketch.js}
+		 *
+		 * @category Sources & sampling
 		 */
 		voronoi(scale?: SynthParameterValue, speed?: SynthParameterValue, blending?: SynthParameterValue): this;
 
@@ -297,10 +302,11 @@ declare module '../../core/SynthSource.js' {
 		 * Generate a rotating radial gradient.
 		 *
 		 * @param speed - Rotation speed (default: 0.0)
-		 * @category Sources & Sampling
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/gradient/sketch.js}
+		 *
+		 * @category Sources & sampling
 		 */
 		gradient(speed?: SynthParameterValue): this;
 
@@ -310,10 +316,11 @@ declare module '../../core/SynthSource.js' {
 		 * @param sides - Number of sides (default: 3)
 		 * @param radius - Radius of the shape (default: 0.3)
 		 * @param smoothing - Edge smoothing amount (default: 0.01)
-		 * @category Sources & Sampling
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/shape/sketch.js}
+		 *
+		 * @category Sources & sampling
 		 */
 		shape(sides?: SynthParameterValue, radius?: SynthParameterValue, smoothing?: SynthParameterValue): this;
 
@@ -321,10 +328,11 @@ declare module '../../core/SynthSource.js' {
 		 * Generate a solid grayscale color.
 		 *
 		 * @param gray - Grayscale value (0-1)
-		 * @category Sources & Sampling
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/solid/sketch.js}
+		 *
+		 * @category Sources & sampling
 		 */
 		solid(gray: SynthParameterValue): this;
 		/**
@@ -334,10 +342,11 @@ declare module '../../core/SynthSource.js' {
 		 * @param g - Green channel (0-1, default: 0.0)
 		 * @param b - Blue channel (0-1, default: 0.0)
 		 * @param a - Alpha channel (0-1, default: 1.0)
-		 * @category Sources & Sampling
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/solid2/sketch.js}
+		 *
+		 * @category Sources & sampling
 		 */
 		solid(r?: SynthParameterValue, g?: SynthParameterValue, b?: SynthParameterValue, a?: SynthParameterValue): this;
 
@@ -356,10 +365,11 @@ declare module '../../core/SynthSource.js' {
 		 * and recursive patterns. Equivalent to hydra's `src(o0)` (self-reference).
 		 *
 		 * To sample from another layer, use the top-level `src(layer)` function instead.
-		 * @category Sources & Sampling
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/src/sketch.js}
+		 *
+		 * @category Sources & sampling
 		 */
 		src(): this;
 	}

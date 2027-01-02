@@ -7,15 +7,13 @@
  * - `bpm()` - Set layer-specific BPM override
  */
 
-import type { TextmodePluginContext } from 'textmode.js';
-import type { TextmodeLayer } from 'textmode.js';
-import type { SynthSource } from '../core/SynthSource.js';
-import { SynthSource as SynthSourceClass } from '../core/SynthSource.js';
-import type { LayerSynthState } from '../core/types.js';
-import { compileSynthSource } from '../compiler/SynthCompiler.js';
-import { CharacterResolver } from '../utils/CharacterResolver.js';
-import { synthDispose } from '../lifecycle/synthDispose.js';
-import { getLayerSynthState, setLayerSynthState } from '../lifecycle/layerState.js';
+import type { TextmodeLayer, TextmodePluginContext } from 'textmode.js';
+import { SynthSource } from '../core/SynthSource';
+import type { LayerSynthState } from '../core/types';
+import { compileSynthSource } from '../compiler/SynthCompiler';
+import { CharacterResolver } from '../utils/CharacterResolver';
+import { synthDispose } from '../lifecycle/synthDispose';
+import { getLayerSynthState, setLayerSynthState } from '../lifecycle/layerState';
 
 /**
  * Create a new LayerSynthState with default values.
@@ -28,7 +26,7 @@ import { getLayerSynthState, setLayerSynthState } from '../lifecycle/layerState.
  */
 function createLayerSynthState(partial: Partial<LayerSynthState> = {}): LayerSynthState {
 	return {
-		source: partial.source ?? new SynthSourceClass(),
+		source: partial.source ?? new SynthSource(),
 		sourceFactory: partial.sourceFactory,
 		compiled: partial.compiled,
 		shader: partial.shader,
@@ -61,7 +59,7 @@ function createLayerSynthState(partial: Partial<LayerSynthState> = {}): LayerSyn
  */
 export function extendLayerSynth(api: TextmodePluginContext): void {
 	api.defineExtension('layer', 'synth', {
-		value: function (this: TextmodeLayer, sourceOrFactory: SynthSource | (() => SynthSource)): void {
+		value(this: TextmodeLayer, sourceOrFactory: SynthSource | (() => SynthSource)): void {
 			const isInitialized = this.grid !== undefined && this.drawFramebuffer !== undefined;
 
 			let source: SynthSource;
@@ -69,7 +67,7 @@ export function extendLayerSynth(api: TextmodePluginContext): void {
 
 			if (typeof sourceOrFactory === 'function') {
 				sourceFactory = sourceOrFactory;
-				source = new SynthSourceClass();
+				source = new SynthSource();
 			} else {
 				source = sourceOrFactory;
 			}
@@ -107,7 +105,7 @@ export function extendLayerSynth(api: TextmodePluginContext): void {
  */
 export function extendLayerClearSynth(api: TextmodePluginContext): void {
 	api.defineExtension('layer', 'clearSynth', {
-		value: function (this: TextmodeLayer): void {
+		value(this: TextmodeLayer): void {
 			const state = getLayerSynthState(this);
 			if (!state) return;
 
@@ -121,7 +119,7 @@ export function extendLayerClearSynth(api: TextmodePluginContext): void {
  */
 export function extendLayerBpm(api: TextmodePluginContext): void {
 	api.defineExtension('layer', 'bpm', {
-		value: function (this: TextmodeLayer, value: number): void {
+		value(this: TextmodeLayer, value: number): void {
 			let state = getLayerSynthState(this);
 
 			if (state) {

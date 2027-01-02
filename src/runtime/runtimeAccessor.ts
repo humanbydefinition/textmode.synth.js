@@ -7,7 +7,7 @@
  * chain method can be called.
  */
 
-import type { SynthRuntime } from './SynthRuntime.js';
+import type { SynthRuntime } from './SynthRuntime';
 
 let activeRuntime: SynthRuntime | null = null;
 

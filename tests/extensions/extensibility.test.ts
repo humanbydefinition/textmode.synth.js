@@ -1,11 +1,11 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import '../../src/bootstrap.js';
-import { osc, noise, solid } from '../../src/api/index.js';
-import { setFunction } from '../../src/extensions/public.js';
-import { getRuntime } from '../../src/runtime/runtimeAccessor.js';
-import { compileSynthSource } from '../../src/compiler/SynthCompiler.js';
-import { SynthSource } from '../../src/core/SynthSource.js';
-import type { TransformDefinition } from '../../src/transforms/TransformDefinition.js';
+import '../../src/bootstrap';
+import { osc, noise, solid } from '../../src/api/index';
+import { setFunction } from '../../src/extensions/public';
+import { getRuntime } from '../../src/runtime/runtimeAccessor';
+import { compileSynthSource } from '../../src/compiler/SynthCompiler';
+import { SynthSource } from '../../src/core/SynthSource';
+import type { TransformDefinition } from '../../src/transforms/TransformDefinition';
 
 const STRIPES: TransformDefinition = {
 	name: 'stripes',
@@ -274,7 +274,8 @@ describe('transform extensibility', () => {
 			// The chain remains compilable with its captured definition.
 			expect(compileSynthSource(chain).fragmentSource).toBe(shader);
 			// New chains now fail fast at construction.
-			expect(() => stripesChain(12)).toThrow(/Unknown transform "stripes"/);
+			expect(new SynthSource()).not.toHaveProperty('stripes');
+			expect(() => new SynthSource().transform('stripes')).toThrow(/Unknown transform "stripes"/);
 		});
 	});
 
@@ -309,7 +310,8 @@ describe('transform extensibility', () => {
 
 			// Dispose the original: the method is removed entirely.
 			first.dispose();
-			expect(() => stripesChain()).toThrow(/Unknown transform/);
+			expect(new SynthSource()).not.toHaveProperty('stripes');
+			expect(() => new SynthSource().transform('stripes')).toThrow(/Unknown transform/);
 		});
 
 		it('disposing an older shadowed handle does not remove the newer registration', () => {

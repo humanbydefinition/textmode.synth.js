@@ -1,5 +1,5 @@
-import type { CompilationTarget, ChannelUsage } from './types.js';
-import { updateChannelUsage } from './channels.js';
+import type { CompilationTarget, ChannelUsage } from './types';
+import { updateChannelUsage } from './channels';
 
 /**
  * Feedback usage state returned by the tracker.

@@ -1,7 +1,7 @@
-import type { RegisteredTransform } from '../transforms/TransformDefinition.js';
-import type { CompilationTarget } from './types.js';
-import type { ExternalLayerReference, TextmodeSourceReference } from '../core/types.js';
-import { getTextureChannel } from './channels.js';
+import type { RegisteredTransform } from '../transforms/TransformDefinition';
+import type { CompilationTarget } from './types';
+import type { ExternalLayerReference, TextmodeSourceReference } from '../core/types';
+import { getTextureChannel } from './channels';
 import {
 	CHANNEL_SAMPLERS,
 	CHANNEL_SUFFIXES,
@@ -10,7 +10,7 @@ import {
 	TT_COLOR,
 	TT_COORD,
 	TT_SRC,
-} from '../core/constants.js';
+} from '../core/constants';
 
 /**
  * Result of generating code for a transform.

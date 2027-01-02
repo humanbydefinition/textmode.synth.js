@@ -15,22 +15,22 @@
  *   - GLSLGenerator: Assembles the final shader
  */
 
-import { SynthSource } from '../core/SynthSource.js';
-import type { CompiledSynthShader, ChainCompilationResult, CompilationTarget } from './types.js';
-import { FeedbackTracker } from './FeedbackTracker.js';
-import { ExternalLayerManager } from './ExternalLayerManager.js';
-import { TextmodeSourceManager } from './TextmodeSourceManager.js';
-import { TransformCodeGenerator } from './TransformCodeGenerator.js';
-import { ArgumentLowerer } from './ArgumentLowerer.js';
-import { generateFragmentShader, generateCharacterOutputCode } from './GLSLGenerator.js';
-import type { RegisteredTransform, NormalizedTransformInput } from '../transforms/TransformDefinition.js';
-import type { ExternalLayerReference } from '../core/index.js';
-import { COMBINE_TYPES, COORD_TYPES } from '../core/constants.js';
+import { SynthSource } from '../core/SynthSource';
+import type { CompiledSynthShader, ChainCompilationResult, CompilationTarget } from './types';
+import { FeedbackTracker } from './FeedbackTracker';
+import { ExternalLayerManager } from './ExternalLayerManager';
+import { TextmodeSourceManager } from './TextmodeSourceManager';
+import { TransformCodeGenerator } from './TransformCodeGenerator';
+import { ArgumentLowerer } from './ArgumentLowerer';
+import { generateFragmentShader, generateCharacterOutputCode } from './GLSLGenerator';
+import type { RegisteredTransform, NormalizedTransformInput } from '../transforms/TransformDefinition';
+import type { ExternalLayerReference } from '../core';
+import { COMBINE_TYPES, COORD_TYPES } from '../core/constants';
 
 /**
  * Compile a SynthSource chain into a complete MRT GLSL shader.
  *
- * @param source The SynthSource chain to compile
+ * @param source - The SynthSource chain to compile
  * @returns A compiled shader with fragment source and uniform definitions
  */
 export function compileSynthSource(source: SynthSource): CompiledSynthShader {
@@ -187,11 +187,11 @@ class SynthCompiler {
 	/**
 	 * Compile a transform chain.
 	 *
-	 * @param source The SynthSource chain to compile
-	 * @param prefix Variable name prefix for this chain
-	 * @param defaultColor Default color value for the chain (used if no color source)
-	 * @param initialCoordExpr Initial coordinate expression (default 'v_uv')
-	 * @param target Compilation target for feedback tracking
+	 * @param source - The SynthSource chain to compile
+	 * @param prefix - Variable name prefix for this chain
+	 * @param defaultColor - Default color value for the chain (used if no color source)
+	 * @param initialCoordExpr - Initial coordinate expression (default 'v_uv')
+	 * @param target - Compilation target for feedback tracking
 	 * @returns Variable names for coordinates, color, char, flags, and rotation
 	 */
 	private _compileChain(
@@ -338,7 +338,7 @@ class SynthCompiler {
 	/**
 	 * Identify coordinate transform indices for reverse-order application.
 	 */
-	private _identifyCoordTransforms(defs: Array<RegisteredTransform | undefined>): number[] {
+	private _identifyCoordTransforms(defs: (RegisteredTransform | undefined)[]): number[] {
 		const coordWrapperIndices: number[] = [];
 		for (let i = 0; i < defs.length; i++) {
 			const def = defs[i];

@@ -8,13 +8,13 @@
  * recorded property descriptors.
  */
 
-import type { SynthParameterValue } from '../core/types.js';
-import type { RegisteredTransform, NormalizedTransformInput } from '../transforms/TransformDefinition.js';
-import { COMBINE_TYPES, TT_SRC } from '../core/constants.js';
-import { SynthSource } from '../core/SynthSource.js';
-import type { SynthRuntime } from './SynthRuntime.js';
-import type { SourceFunction } from './types.js';
-import { GlobalExposureAdapter } from './GlobalExposureAdapter.js';
+import type { SynthParameterValue } from '../core/types';
+import type { RegisteredTransform, NormalizedTransformInput } from '../transforms/TransformDefinition';
+import { COMBINE_TYPES, TT_SRC } from '../core/constants';
+import { SynthSource } from '../core/SynthSource';
+import type { SynthRuntime } from './SynthRuntime';
+import type { SourceFunction } from './types';
+import { GlobalExposureAdapter } from './GlobalExposureAdapter';
 
 /**
  * Options for installing a binding.
@@ -30,9 +30,8 @@ interface BindingEntry {
 	priorDescriptor: PropertyDescriptor | 'absent';
 	/** Source function owned by this registration (src types only). */
 	sourceFunction?: SourceFunction;
-	/** Whether this install exposed a global property. */
-	globalExposed: boolean;
-	disposed: boolean;
+	/** Release just this registration, even when shadowed. */
+	restoreGlobal?: () => void;
 }
 
 /**
@@ -44,19 +43,18 @@ export class TransformBindings {
 	private readonly _bindings = new Map<string, BindingEntry[]>();
 	private readonly _global = new GlobalExposureAdapter();
 	private readonly _createSource: () => SynthSource;
+	private readonly _prototype: object;
 
 	/**
 	 * Create the binding coordinator.
 	 *
-	 * @param prototype The prototype that receives chain methods.
-	 * @param createSource Factory for new SynthSource instances.
+	 * @param prototype - The prototype that receives chain methods.
+	 * @param createSource - Factory for new SynthSource instances.
 	 */
-	public constructor(prototype: object, createSource: () => SynthSource) {
+	constructor(prototype: object, createSource: () => SynthSource) {
 		this._prototype = prototype;
 		this._createSource = createSource;
 	}
-
-	private readonly _prototype: object;
 
 	/**
 	 * Install a registered transform, updating its chain method, source
@@ -69,27 +67,27 @@ export class TransformBindings {
 			registered,
 			priorDescriptor: readDescriptor(this._prototype, registered.name),
 			sourceFunction: undefined,
-			globalExposed: false,
-			disposed: false,
 		};
 
 		const method = this._buildChainMethod(registered);
-		Object.defineProperty(this._prototype, registered.name, {
-			value: method,
-			writable: true,
-			configurable: true,
-			enumerable: false,
-		});
-
 		if (registered.type === TT_SRC) {
-			const sourceFunction = this._buildSourceFunction(registered);
-			entry.sourceFunction = sourceFunction;
+			entry.sourceFunction = this._buildSourceFunction(registered);
 			if (options.exposeGlobal) {
-				this._global.expose(registered.name, sourceFunction);
-				entry.globalExposed = true;
+				entry.restoreGlobal = this._global.exposeMany([[registered.name, entry.sourceFunction]]);
 			}
 		}
 
+		try {
+			Object.defineProperty(this._prototype, registered.name, {
+				value: method,
+				writable: true,
+				configurable: true,
+				enumerable: false,
+			});
+		} catch (error) {
+			entry.restoreGlobal?.();
+			throw error;
+		}
 		stack.push(entry);
 		this._bindings.set(registered.name, stack);
 	}
@@ -104,26 +102,22 @@ export class TransformBindings {
 		if (!stack) return false;
 
 		const index = stack.findIndex((entry) => entry.registered.id === registered.id);
-		if (index === -1 || stack[index].disposed) return false;
+		if (index === -1) return false;
 
-		const entry = stack[index];
-		entry.disposed = true;
-		stack.splice(index, 1);
-
-		const wasTop = index === stack.length;
-		if (wasTop) {
-			if (entry.priorDescriptor === 'absent') {
+		const [entry] = stack.splice(index, 1);
+		if (stack.length === 0) this._bindings.delete(registered.name);
+		try {
+			const successor = stack[index];
+			if (successor) {
+				// Skip a removed predecessor when the newer binding is released.
+				successor.priorDescriptor = entry.priorDescriptor;
+			} else if (entry.priorDescriptor === 'absent') {
 				delete (this._prototype as Record<string, unknown>)[registered.name];
 			} else {
 				Object.defineProperty(this._prototype, registered.name, entry.priorDescriptor);
 			}
-			if (entry.globalExposed) {
-				this._global.restore(registered.name);
-			}
-		}
-
-		if (stack.length === 0) {
-			this._bindings.delete(registered.name);
+		} finally {
+			entry.restoreGlobal?.();
 		}
 		return true;
 	}

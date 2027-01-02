@@ -5,9 +5,8 @@
  * synthesis transforms in a declarative way.
  */
 
-import type { GLSLType, SynthTransformType, TransformInput } from '../core/types.js';
+import { TRANSFORM_TYPE_INFO, type GLSLType, type SynthTransformType, type TransformInput } from '../core/types';
 export type { TransformInput };
-import { TRANSFORM_TYPE_INFO } from '../core/types.js';
 
 export const GLSL_RESERVED_IDENTIFIERS = new Set([
 	'abs',
@@ -55,9 +54,9 @@ export const GLSL_RESERVED_IDENTIFIERS = new Set([
 ]);
 
 /**
- * Definition of a synthesis transform function.
+ * Declarative definition of a custom synthesis transform registered with {@link setFunction}.
  *
- * @category Extensibility
+ * @category Custom transforms
  */
 export interface TransformDefinition {
 	/**

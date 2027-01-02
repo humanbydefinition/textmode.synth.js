@@ -5,7 +5,7 @@
  */
 
 import type { TextmodeLayer } from 'textmode.js';
-import { deleteLayerSynthState, getLayerSynthState } from './layerState.js';
+import { deleteLayerSynthState, getLayerSynthState } from './layerState';
 
 /**
  * Clean up synth resources when a layer is disposed.

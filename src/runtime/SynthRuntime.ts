@@ -9,14 +9,14 @@
  * exports and `SynthSource` chain methods use.
  */
 
-import type { SynthSource } from '../core/SynthSource.js';
-import type { TransformDefinition, RegisteredTransform } from '../transforms/TransformDefinition.js';
-import { TT_SRC } from '../core/constants.js';
-import { TransformCatalog } from './TransformCatalog.js';
-import { TransformBindings } from './TransformBindings.js';
-import { normalizeDefinition } from './TransformValidator.js';
-import type { ExtensionOptions, ExtensionRegistration, SourceFunction } from './types.js';
-import { setRuntime } from './runtimeAccessor.js';
+import type { SynthSource } from '../core/SynthSource';
+import type { TransformDefinition, RegisteredTransform } from '../transforms/TransformDefinition';
+import { TT_SRC } from '../core/constants';
+import { TransformCatalog } from './TransformCatalog';
+import { TransformBindings } from './TransformBindings';
+import { normalizeDefinition } from './TransformValidator';
+import type { ExtensionOptions, ExtensionRegistration, SourceFunction } from './types';
+import { setRuntime } from './runtimeAccessor';
 
 export interface SynthRuntimeOptions {
 	/** Human-readable identity used in cross-runtime diagnostics. */
@@ -47,7 +47,7 @@ export class SynthRuntime {
 
 	private readonly _bindings: TransformBindings;
 
-	public constructor(options: SynthRuntimeOptions) {
+	constructor(options: SynthRuntimeOptions) {
 		this.catalog = new TransformCatalog();
 		this.name = options.name ?? 'default';
 		this._bindings = new TransformBindings(options.prototype, options.createSource);

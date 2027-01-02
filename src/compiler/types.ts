@@ -2,8 +2,8 @@
  * Compiler types and interfaces.
  */
 
-import type { SynthUniform, SynthContext, CharacterMapping, TextureChannel } from '../core/types.js';
-import type { TextmodeSourceInfo } from './TextmodeSourceManager.js';
+import type { SynthUniform, SynthContext, CharacterMapping, TextureChannel } from '../core/types';
+import type { TextmodeSourceInfo } from './TextmodeSourceManager';
 
 /**
  * Compilation target context determining which texture `src()` samples from.
@@ -65,7 +65,7 @@ export interface CompiledSynthShader {
 }
 
 // Re-export TextmodeSourceInfo from its manager module
-export type { TextmodeSourceInfo } from './TextmodeSourceManager.js';
+export type { TextmodeSourceInfo } from './TextmodeSourceManager';
 
 /**
  * Result from compiling a chain.

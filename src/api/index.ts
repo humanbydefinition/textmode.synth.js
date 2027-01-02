@@ -18,4 +18,4 @@ export {
 	solid,
 	src,
 	voronoi,
-} from './sources.js';
+} from './sources';

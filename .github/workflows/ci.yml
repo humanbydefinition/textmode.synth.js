@@ -55,7 +55,7 @@ jobs:
               run: npm ci
 
             - name: Install latest compatible textmode.js
-              run: npm install --no-save "textmode.js@>=0.20.0-beta.1 <1.0.0"
+              run: npm install --no-save "textmode.js@$(node -p "require('./package.json').peerDependencies['textmode.js']")"
 
             - name: Run project checks
               run: npm run check

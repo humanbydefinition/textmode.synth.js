@@ -5,5 +5,5 @@
  */
 
 // Import for side effects (module augmentation)
-import './textmode.js';
-import '../transforms/categories/index.js';
+import './textmode';
+import '../transforms/categories';

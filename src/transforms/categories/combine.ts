@@ -5,9 +5,9 @@
  * blending modes like add, multiply, blend, difference, and layer.
  */
 
-import { defineTransform, type TransformDefinition } from '../TransformDefinition.js';
-import { TT_COMBINE } from '../../core/constants.js';
-import type { SynthParameterValue } from '../../core/types.js';
+import { defineTransform, type TransformDefinition } from '../TransformDefinition';
+import { TT_COMBINE } from '../../core/constants';
+import type { SynthParameterValue } from '../../core/types';
 
 const GLSL_MIX_RESULT = `
 	vec3 outRgb = mix(_c0.rgb, result, amount);
@@ -203,17 +203,18 @@ export const COMBINE_TRANSFORMS: TransformDefinition[] = [
 
 // ── Type Declarations ──────────────────────────────────────────────────────────
 
-declare module '../../core/SynthSource.js' {
+declare module '../../core/SynthSource' {
 	interface SynthSource {
 		/**
 		 * Add another source.
 		 *
 		 * @param source - Source to add
 		 * @param amount - Blend amount (default: 0.5)
-		 * @category Combining sources
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/add/sketch.js}
+		 *
+		 * @category Combining sources
 		 */
 		add(source: SynthSource | SynthParameterValue, amount?: SynthParameterValue): this;
 
@@ -222,10 +223,11 @@ declare module '../../core/SynthSource.js' {
 		 *
 		 * @param source - Source to subtract
 		 * @param amount - Blend amount (default: 0.5)
-		 * @category Combining sources
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/sub/sketch.js}
+		 *
+		 * @category Combining sources
 		 */
 		sub(source: SynthSource | SynthParameterValue, amount?: SynthParameterValue): this;
 
@@ -234,10 +236,11 @@ declare module '../../core/SynthSource.js' {
 		 *
 		 * @param source - Source to multiply
 		 * @param amount - Blend amount (default: 0.5)
-		 * @category Combining sources
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/mult/sketch.js}
+		 *
+		 * @category Combining sources
 		 */
 		mult(source: SynthSource | SynthParameterValue, amount?: SynthParameterValue): this;
 
@@ -246,10 +249,11 @@ declare module '../../core/SynthSource.js' {
 		 *
 		 * @param source - Source to blend
 		 * @param amount - Blend amount (default: 0.5)
-		 * @category Combining sources
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/blend/sketch.js}
+		 *
+		 * @category Combining sources
 		 */
 		blend(source: SynthSource | SynthParameterValue, amount?: SynthParameterValue): this;
 
@@ -257,10 +261,11 @@ declare module '../../core/SynthSource.js' {
 		 * Difference with another source.
 		 *
 		 * @param source - Source to compare
-		 * @category Combining sources
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/diff/sketch.js}
+		 *
+		 * @category Combining sources
 		 */
 		diff(source: SynthSource | SynthParameterValue): this;
 
@@ -268,10 +273,11 @@ declare module '../../core/SynthSource.js' {
 		 * Layer another source on top.
 		 *
 		 * @param source - Source to layer
-		 * @category Combining sources
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/layer/sketch.js}
+		 *
+		 * @category Combining sources
 		 */
 		layer(source: SynthSource | SynthParameterValue): this;
 
@@ -279,10 +285,11 @@ declare module '../../core/SynthSource.js' {
 		 * Mask using another source.
 		 *
 		 * @param source - Source to use as mask
-		 * @category Combining sources
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/mask/sketch.js}
+		 *
+		 * @category Combining sources
 		 */
 		mask(source: SynthSource | SynthParameterValue): this;
 
@@ -291,10 +298,11 @@ declare module '../../core/SynthSource.js' {
 		 *
 		 * @param source - Source to screen
 		 * @param amount - Blend amount (default: 1.0)
-		 * @category Combining sources
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/screen/sketch.js}
+		 *
+		 * @category Combining sources
 		 */
 		screen(source: SynthSource | SynthParameterValue, amount?: SynthParameterValue): this;
 
@@ -303,10 +311,11 @@ declare module '../../core/SynthSource.js' {
 		 *
 		 * @param source - Source to overlay
 		 * @param amount - Blend amount (default: 1.0)
-		 * @category Combining sources
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/overlay/sketch.js}
+		 *
+		 * @category Combining sources
 		 */
 		overlay(source: SynthSource | SynthParameterValue, amount?: SynthParameterValue): this;
 
@@ -315,10 +324,11 @@ declare module '../../core/SynthSource.js' {
 		 *
 		 * @param source - Source to softlight
 		 * @param amount - Blend amount (default: 1.0)
-		 * @category Combining sources
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/softlight/sketch.js}
+		 *
+		 * @category Combining sources
 		 */
 		softlight(source: SynthSource | SynthParameterValue, amount?: SynthParameterValue): this;
 
@@ -327,10 +337,11 @@ declare module '../../core/SynthSource.js' {
 		 *
 		 * @param source - Source to hardlight
 		 * @param amount - Blend amount (default: 1.0)
-		 * @category Combining sources
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/hardlight/sketch.js}
+		 *
+		 * @category Combining sources
 		 */
 		hardlight(source: SynthSource | SynthParameterValue, amount?: SynthParameterValue): this;
 
@@ -339,10 +350,11 @@ declare module '../../core/SynthSource.js' {
 		 *
 		 * @param source - Source to dodge
 		 * @param amount - Blend amount (default: 1.0)
-		 * @category Combining sources
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/dodge/sketch.js}
+		 *
+		 * @category Combining sources
 		 */
 		dodge(source: SynthSource | SynthParameterValue, amount?: SynthParameterValue): this;
 
@@ -351,10 +363,11 @@ declare module '../../core/SynthSource.js' {
 		 *
 		 * @param source - Source to burn
 		 * @param amount - Blend amount (default: 1.0)
-		 * @category Combining sources
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/burn/sketch.js}
+		 *
+		 * @category Combining sources
 		 */
 		burn(source: SynthSource | SynthParameterValue, amount?: SynthParameterValue): this;
 
@@ -363,10 +376,11 @@ declare module '../../core/SynthSource.js' {
 		 *
 		 * @param source - Source to lighten
 		 * @param amount - Blend amount (default: 1.0)
-		 * @category Combining sources
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/lighten/sketch.js}
+		 *
+		 * @category Combining sources
 		 */
 		lighten(source: SynthSource | SynthParameterValue, amount?: SynthParameterValue): this;
 
@@ -375,10 +389,11 @@ declare module '../../core/SynthSource.js' {
 		 *
 		 * @param source - Source to darken
 		 * @param amount - Blend amount (default: 1.0)
-		 * @category Combining sources
 		 *
 		 * @example
 		 * {@includeCode ../../../examples/SynthSource/darken/sketch.js}
+		 *
+		 * @category Combining sources
 		 */
 		darken(source: SynthSource | SynthParameterValue, amount?: SynthParameterValue): this;
 	}

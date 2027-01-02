@@ -7,7 +7,7 @@
  */
 
 // TextmodeLayer extensions
-export { extendLayerSynth, extendLayerClearSynth, extendLayerBpm } from './textmodelayer.js';
+export { extendLayerSynth, extendLayerClearSynth, extendLayerBpm } from './textmodelayer';
 
 // Textmodifier extensions
-export { extendTextmodifierBpm, extendTextmodifierSeed, extendTextmodifierSynth } from './textmodifier.js';
+export { extendTextmodifierBpm, extendTextmodifierSeed, extendTextmodifierSynth } from './textmodifier';
