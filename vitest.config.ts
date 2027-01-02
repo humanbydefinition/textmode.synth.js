@@ -18,6 +18,6 @@ export default defineTextmodeProject({
 		},
 	],
 	alias: {
-		'textmode.synth.js': path.resolve(__dirname, 'src/index.ts'),
+		'textmode.synth.js': path.resolve(import.meta.dirname, 'src/index.ts'),
 	},
 });
